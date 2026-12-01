@@ -77,6 +77,22 @@ const CHAINS = [
   { id:"sej",          name:"セブン-イレブン",  color:"#007DC3", bg:"#F0F8FF", grad:"linear-gradient(135deg,#00823E,#E8380D)", emoji:"🏪", url:"https://www.sej.co.jp/products/", menuUrl:"https://www.sej.co.jp/products/", logo:"https://www.sej.co.jp/library/common/rn202304/images/common/img_logo.png" },
   { id:"misterdonut", name:"ミスタードーナツ", color:"#E8380D", bg:"#FFF3F0", grad:"linear-gradient(135deg,#E8380D,#FF6B35)", emoji:"🍩", url:"https://www.misterdonut.jp/m_menu/", menuUrl:"https://www.misterdonut.jp/m_menu/", logo:"https://www.misterdonut.jp/common_2022/images/logo.png" },
   { id:"komeda",      name:"コメダ珈琲",       color:"#6B4C2A", bg:"#FFF8F2", grad:"linear-gradient(135deg,#6B4C2A,#A0784B)", emoji:"☕", url:"https://www.komeda.co.jp/news/", menuUrl:"https://www.komeda.co.jp/menu/", logo:"https://www.komeda.co.jp/img/logo_header.png" },
+        { id:490, chainId:"yoshinoya", name:"牛スンドゥブチゲ鍋膳", category:"定食", price:"¥954", img:"https://asset.watch.impress.co.jp/img/grw/docs/2158/635/01_l.jpg", startDate:"11/26～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2158635.html" },
+        { id:491, chainId:"burgerking", name:"にんにく・ガーリックチーズバーガー", category:"バーガー", price:"¥460", img:"https://asset.watch.impress.co.jp/img/grw/docs/2159/239/01_l.jpg", startDate:"11/27～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2159239.html" },
+        { id:492, chainId:"mcdonalds", name:"とろ～り3種のチーズのビーフシチューパイ", category:"スイーツ", price:"¥250", img:"https://asset.watch.impress.co.jp/img/grw/docs/2159/410/00_l.jpg", startDate:"12/2～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2159410.html" },
+        { id:493, chainId:"mcdonalds", name:"グラコロ", category:"バーガー", price:"¥460", img:"https://asset.watch.impress.co.jp/img/grw/docs/2157/627/00_l.jpg", startDate:"11/25～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2157627.html" },
+        { id:494, chainId:"mcdonalds", name:"コク旨ボロネーゼグラコロ", category:"バーガー", price:"¥510", img:"https://asset.watch.impress.co.jp/img/grw/docs/2157/627/05_l.jpg", startDate:"11/25～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2157627.html" },
+        { id:495, chainId:"zetteria", name:"ふるポテ 麻辣味 ～麻辣湯仕立て～", category:"ホットスナック", price:"¥380", img:"https://asset.watch.impress.co.jp/img/grw/docs/2160/139/01_l.jpg", startDate:"12/2～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2160139.html" },
+        { id:496, chainId:"zetteria", name:"とろタマローストビーフバーガー", category:"バーガー", price:"¥690", img:"https://asset.watch.impress.co.jp/img/grw/docs/2159/206/02_l.jpg", startDate:"12/2～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2159206.html" },
+        { id:497, chainId:"zetteria", name:"北海道産ごちそうポテト 北海こがね", category:"ホットスナック", price:"¥390", img:"https://asset.watch.impress.co.jp/img/grw/docs/2159/551/01_l.jpg", startDate:"12/2～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2159551.html" },
+        { id:498, chainId:"burgerking", name:"ビッグバーレル アメリカン スモーキーチキン", category:"チキン", price:"¥2900", img:"https://asset.watch.impress.co.jp/img/grw/docs/2158/742/00_l.jpg", startDate:"11/27～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2158742.html" },
+        { id:499, chainId:"kfc", name:"ドゥームバーレル", category:"チキン", price:"¥1650", img:"https://asset.watch.impress.co.jp/img/grw/docs/2158/728/00_l.jpg", startDate:"11/25～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2158728.html" },
+        { id:500, chainId:"marugame", name:"まいたけ天と定番おかずのうどん弁当", category:"うどん", price:"¥590", img:"https://asset.watch.impress.co.jp/img/grw/docs/2158/410/00_l.jpg", startDate:"11/25～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2158410.html" },
+        { id:501, chainId:"saintmarc", name:"サンマルクホットサンド 韓国風プルコギ", category:"サンド", price:"¥620", img:"https://asset.watch.impress.co.jp/img/grw/docs/2158/880/01_l.jpg", startDate:"11/26～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2158880.html" },
+        { id:502, chainId:"lawson", name:"Uchi Café×ゴディバ ショコラロールケーキ", category:"スイーツ", price:"¥430", img:"https://asset.watch.impress.co.jp/img/grw/docs/2159/934/00_l.jpg", startDate:"12/1～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2159934.html" },
+        { id:503, chainId:"misterdonut", name:"ポン・デ・ショコラ クッキー＆生チョコクリーム", category:"スイーツ", price:"¥248", img:"https://asset.watch.impress.co.jp/img/grw/docs/2160/303/00_l.jpg", startDate:"12/2～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2160303.html" },
+        { id:504, chainId:"mcdonalds", name:"ザクザクジューシーマック", category:"バーガー", price:"¥460", img:"https://asset.watch.impress.co.jp/img/grw/docs/2159/852/01_l.jpg", startDate:"11/30～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2159852.html" },
+        { id:505, chainId:"kfc", name:"チキンクリームポットパイ", category:"ホットスナック", price:"¥490", img:"https://asset.watch.impress.co.jp/img/grw/docs/2158/114/01_l.jpg", startDate:"11/25～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2158114.html" }
 ];
 
 const CHAIN_GROUPS = [
@@ -176,12 +192,6 @@ const PRODUCTS = [
   { id:160, chainId:"komeda", name:"かき氷",                          category:"スイーツ", price:"〜", img:KMD+"eca0176f-712e-4330-b2c4-15cbd6f4d30b.jpg", startDate:"夏季限定", isNew:true,  url:"https://www.komeda.co.jp/news/" },
   { id:161, chainId:"komeda", name:"コメダのフラッペ〜Kiri〜",         category:"ドリンク", price:"〜", img:KMD+"c07331db-a99e-4235-b720-c653e0d9d91e.jpg", startDate:"〜",     isNew:true,  url:"https://www.komeda.co.jp/news/" },
   { id:162, chainId:"komeda", name:"カリー祭り",                       category:"カレー",   price:"〜", img:KMD+"438731b1-e5c9-413b-b28b-2d9e5766f637.jpg", startDate:"季節限定", isNew:true,  url:"https://www.komeda.co.jp/news/" },
-  { id:460, chainId:"yoshinoya", name:"牛肉豆腐丼", category:"丸", price:"¥649", img:"https://asset.watch.impress.co.jp/img/grw/docs/2151/781/00_l.jpg", startDate:"10/29～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2151781.html" },
-  { id:461, chainId:"nakau", name:"疺辛麻辣親子丼", category:"丸", price:"¥640", img:"https://asset.watch.impress.co.jp/img/grw/docs/2151/727/1_l.jpg", startDate:"10/28～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2151727.html" },
-  { id:462, chainId:"nakau", name:"わさびマヨ親子丼", category:"丸", price:"¥640", img:"https://asset.watch.impress.co.jp/img/grw/docs/2151/727/2_l.jpg", startDate:"10/28～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2151727.html" },
-  { id:466, chainId:"familymart", name:"チーズハンバーグ寿司", category:"サイドメニュー", price:"¥298", img:"https://asset.watch.impress.co.jp/img/grw/docs/2151/217/1_l.jpg", startDate:"10/27～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2151217.html" },
-  { id:467, chainId:"familymart", name:"エッグハンバーグマフィン", category:"パン", price:"¥378", img:"https://asset.watch.impress.co.jp/img/grw/docs/2151/217/3_l.jpg", startDate:"10/27～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2151217.html" },
-  { id:468, chainId:"familymart", name:"リュウジの至高 ガリバタチキンパスタ", category:"サイドメニュー", price:"¥598", img:"https://asset.watch.impress.co.jp/img/grw/docs/2151/074/02_l.jpg", startDate:"10/27～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2151074.html" },
 ];
 
 const CATEGORY_FILTERS = [
@@ -191,26 +201,13 @@ const CATEGORY_FILTERS = [
   { label:"スナック・サイドメニュー",   cats: ["ホットスナック", "サイドメニュー", "チキン", "グリル"] },
   { label:"定食・丼・カレー",     cats: ["定食", "丼", "海鮮丼", "カレー"] },
   { label:"麺類",                 cats: ["うどん"] },
-  { id:470, chainId:"mosburger", name:"冬の白いモスバーガー", category:"バーガー", price:"¥590", img:"https://asset.watch.impress.co.jp/img/grw/docs/2153/963/01_l.jpg", startDate:"11/11～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2153963.html" },
-  { id:471, chainId:"mosburger", name:"「モスの匠味」黒毛和牛ダブルバーガー ～大葉の香味ソース ゆず皮添え～", category:"バーガー", price:"¥1180", img:"https://asset.watch.impress.co.jp/img/grw/docs/2153/963/02_l.jpg", startDate:"11/11～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2153963.html" },
-  { id:472, chainId:"kfc", name:"生姜香る温辛チキン", category:"チキン", price:"¥350", img:"https://asset.watch.impress.co.jp/img/grw/docs/2153/893/01_l.jpg", startDate:"11/11～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2153893.html" },
-  { id:473, chainId:"burgerking", name:"ギルティ ザ・ワンパウンダー", category:"バーガー", price:"¥2490", img:"https://asset.watch.impress.co.jp/img/grw/docs/2153/854/01_l.jpg", startDate:"11/6～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2153854.html" },
-  { id:474, chainId:"nakau", name:"天然いくら丼", category:"丼", price:"¥920", img:"https://asset.watch.impress.co.jp/img/grw/docs/2153/396/01_l.jpg", startDate:"11/11～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2153396.html" },
-  { id:475, chainId:"misterdonut", name:"もふもふ ピカチュウ ドーナツ", category:"ドーナツ", price:"¥345", img:"https://asset.watch.impress.co.jp/img/grw/docs/2152/376/01_l.jpg", startDate:"11/4～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2152376.html" },
-  { id:476, chainId:"misterdonut", name:"ポン・デ・アローラディグダ", category:"ドーナツ", price:"¥367", img:"https://asset.watch.impress.co.jp/img/grw/docs/2152/376/02_l.jpg", startDate:"11/4～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2152376.html" },
-  { id:477, chainId:"familymart", name:"からアゲ串", category:"ホットスナック", price:"¥180", img:"https://asset.watch.impress.co.jp/img/grw/docs/2153/009/top_l.jpg", startDate:"11/3～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2153009.html" },
   { id:478, chainId:"starbucks", name:"ポテト スープチーノ", category:"ドリンク", price:"¥500", img:"https://asset.watch.impress.co.jp/img/grw/docs/2154/746/top_l.jpg", startDate:"11/13～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2154746.html" },
-  { id:479, chainId:"lawson", name:"ザ・ティラミスエクレア", category:"スイーツ", price:"¥354", img:"https://asset.watch.impress.co.jp/img/grw/docs/2154/859/00_l.jpg", startDate:"11/10～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2154859.html" },
-  { id:480, chainId:"familymart", name:"サクッと三角チーズケーキ", category:"スイーツ", price:"¥278", img:"https://asset.watch.impress.co.jp/img/grw/docs/2154/839/01_l.jpg", startDate:"11/10～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2154839.html" },
   { id:481, chainId:"kfc", name:"ガリマヨ厚切りベーコンチキンバーガー", category:"バーガー", price:"¥620", img:"https://asset.watch.impress.co.jp/img/grw/docs/2155/803/01_l.jpg", startDate:"11/18～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2155803.html" },
   { id:482, chainId:"kfc", name:"マッケンチーズチキンバーガー", category:"バーガー", price:"¥650", img:"https://asset.watch.impress.co.jp/img/grw/docs/2155/803/02_l.jpg", startDate:"11/18～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2155803.html" },
   { id:483, chainId:"zetteria", name:"柚子香る 舞茸竜田チキンバーガー", category:"バーガー", price:"¥620", img:"https://asset.watch.impress.co.jp/img/grw/docs/2155/594/01_l.jpg", startDate:"11/18～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2155594.html" },
   { id:484, chainId:"mcdonalds", name:"マックフルーリー ザクザク いちごのミルフィーユ味", category:"スイーツ", price:"¥380", img:"https://asset.watch.impress.co.jp/img/grw/docs/2155/735/01_l.jpg", startDate:"11/18～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2155735.html" },
   { id:485, chainId:"sej", name:"お店で焼いた フォカッチーズ", category:"パン", price:"¥315", img:"https://asset.watch.impress.co.jp/img/grw/docs/2155/570/01_l.jpg", startDate:"11/17～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2155570.html" },
-  { id:486, chainId:"sej", name:"まぜまぜスイーツ アサイーヨーグルト わらびもち入り", category:"スイーツ", price:"¥398", img:"https://asset.watch.impress.co.jp/img/grw/docs/2156/190/1_l.jpg", startDate:"11/17～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2156190.html" },
-  { id:487, chainId:"sej", name:"ホイップ好きのためのプリンケーキ", category:"スイーツ", price:"¥360", img:"https://asset.watch.impress.co.jp/img/grw/docs/2156/190/3_l.jpg", startDate:"11/17～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2156190.html" },
   { id:488, chainId:"sukiya", name:"ねぎ塩豚タン丼", category:"丼", price:"¥780", img:"https://asset.watch.impress.co.jp/img/grw/docs/2156/350/top_l.jpg", startDate:"11/17～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2156350.html" },
-  { id:489, chainId:"familymart", name:"ファミマル チャイティーラテ", category:"ドリンク", price:"¥224", img:"https://asset.watch.impress.co.jp/img/grw/docs/2155/791/01_l.jpg", startDate:"11/17～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2155791.html" },
 ];
 const chainMap = Object.fromEntries(CHAINS.map(c => [c.id, c]));
 
@@ -657,7 +654,7 @@ function App() {
 
           <div style=${{padding:"16px", textAlign:"center"}}>
             <div style=${{fontSize:12, color:"#CBD5E0"}}>
-              各チェーン公式サイトより取得 • データ取得: 2026年11月15日
+              各チェーン公式サイトより取得 • データ取得: 2026年12月2日
             </div>
           </div>
           <div style=${{position:"fixed", bottom:20, left:"50%", transform:"translateX(-50%)", zIndex:100}}>
