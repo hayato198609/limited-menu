@@ -107,7 +107,6 @@ const CHAIN_GROUPS = [
   { label:"コンビニ",   ids:["familymart","lawson","sej"],                                  color:"#0033A0", bg:"#F0F5FF" },
 ];
 const chainMap = Object.fromEntries(CHAINS.map(c => [c.id, c]));
-const html = htm.bind(React.createElement);
 
 function App() {
   return html`
@@ -144,7 +143,7 @@ function App() {
                               onError=${e => { e.target.style.display="none"; e.target.nextSibling.style.display="flex"; }}
                             />`
                         }
-                        <div style=${{display:"none", fontSize: chain.logoText ? "clamp(14px,4vw,26px)" : 36, fontFamily: chain.logoText ? "Impact,'Arial Black',sans-serif" : "inherit", fontWeight:"bold", color:chain.color, alignItems:"center", justifyContent:"center", width:"100%", textAlign:"center"}}>${chain.logoText || chain.emoji}</div>
+                        <div style=${{display:"none", fontSize:chain.logoText?"clamp(14px,4vw,26px)":36, fontFamily:chain.logoText?"Impact,'Arial Black',sans-serif":"inherit", fontWeight:"bold", color:chain.color, alignItems:"center", justifyContent:"center", width:"100%", textAlign:"center"}}>${chain.logoText||chain.emoji}</div>
                       </div>
                       <div style=${{fontSize:14, fontWeight:"bold", color:"#1a1a2e"}}>${chain.name}</div>
                     </div>
