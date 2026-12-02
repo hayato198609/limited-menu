@@ -106,566 +106,66 @@ const CHAIN_GROUPS = [
   { label:"カフェ・スイーツ", ids:["starbucks","tullys","saintmarc","komeda","misterdonut"], color:"#00704A", bg:"#F0FFF8" },
   { label:"コンビニ",   ids:["familymart","lawson","sej"],                                  color:"#0033A0", bg:"#F0F5FF" },
 ];
-
-const CATEGORY_ICONS = {
-  "バーガー":"🍔", "サンドイッチ":"🥖", "ドリンク":"🥤", "サイドメニュー":"🍟",
-  "定食":"🍱", "丼":"🍜", "カレー":"🍛", "チキン":"🍗", "スイーツ":"🍰",
-  "うどん":"🍲", "海鮮丼":"🐟", "冷麺":"🍜", "グリル":"🥩",
-  "アイス":"🍦", "ホットスナック":"🍗", "ドーナツ":"🍩", "パイ":"🥧",
-};
-
-const MCD = "https://www.mcdonalds.co.jp/product_images/";
-const MCD2 = "https://www.mcdonalds.co.jp/media_library/";
-const YOS = "https://www.yoshinoya.com/wp-content/uploads/";
-const MAT = "https://www.matsuyafoods.co.jp/menu/upload_images/";
-const MAR = "https://images.microcms-assets.io/assets/58eb40d284924aeb96de2de93fa08d93/";
-const GUS = "https://prcdn.freetls.fastly.net/release_image/17486/647/";
-const SUB = "https://www.subway.co.jp/assets_c/";
-const SAI = "https://ascii.jp/img/2025/06/20/";
-const FAM = "https://www.family.co.jp/content/dam/family/goods/";
-const LAW = "https://www.lawson.co.jp/recommend/original/detail/img/";
-const SEJ = "https://img-afd.7api-01.dp1.sej.co.jp/item-image/";
-const MSD_D = "https://www.misterdonut.jp/m_menu/donut/images/";
-const MSD_R = "https://www.misterdonut.jp/m_menu/drink/images/";
-const KMD = "https://assets.komeda.co.jp/1/notice/pc_banner/";
-
-const PRODUCTS = [
-  // ── マクドナルド ──────────────────────────────────────────
-
-  // ── スターバックス ────────────────────────────────────────
-
-  // ── 吉野家 ───────────────────────────────────────────────
-  { id:15, chainId:"yoshinoya", name:"麦とろ牛皿御膳",        category:"定食",           price:"¥853",   img:YOS+"2026/05/25172748/5124106362e8543f6634eb1ccc568e59-400x400.jpg", startDate:"〜", isNew:true,  url:"https://www.yoshinoya.com/menu/set/mugitoro_gyusara_tei/" },
-  { id:16, chainId:"yoshinoya", name:"とろろおくら牛丼",      category:"丼",             price:"¥792",   img:YOS+"2026/05/25172749/6e538ab8826aae661379b0dec165b0b5-400x400.jpg", startDate:"〜", isNew:true,  url:"https://www.yoshinoya.com/menu/gyudon/tororookura-gyu-don/" },
-  { id:93, chainId:"yoshinoya", name:"とろろおくら",          category:"サイドメニュー", price:"¥294",   img:YOS+"2026/05/25172747/1c0cb095472796509ae3fe20480cbc0d-400x400.jpg", startDate:"〜", isNew:true,  url:"https://www.yoshinoya.com/menu/sidemenu/tororookura/" },
-  { id:166, chainId:"yoshinoya", name:"ドラクエウォークセット",   category:"定食",           price:"¥848",   img:YOS+"2026/06/18111505/eda3c99c17518d9939d31509be2a850c-400x400.jpg", startDate:"〜", isNew:true,  url:"https://www.yoshinoya.com/menu/gentei" },
-
-  // ── すき家 ───────────────────────────────────────────────
-
-  // ── 松屋 ─────────────────────────────────────────────────
-
-  // ── KFC ──────────────────────────────────────────────────
-
-  // ── バーガーキング ────────────────────────────────────────
-  { id:38, chainId:"burgerking", name:"スモークハウス（ビッグマウス）",          category:"バーガー",      price:"〜", img:"https://www.burgerking.co.jp/images/menu/web/main/2026/04/06/ddcf53e2-d131-4f6c-a9a2-066eab1a33e6.png", startDate:"〜", isNew:true,  url:"https://www.burgerking.co.jp/event" },
-  { id:39, chainId:"burgerking", name:"スモークハウス スモーキーフライドチキン", category:"チキン",        price:"〜", img:"https://www.burgerking.co.jp/images/menu/web/main/2026/04/14/a34ab155-1719-4d75-8d55-125fabf662cb.png", startDate:"〜", isNew:true,  url:"https://www.burgerking.co.jp/event" },
-  { id:40, chainId:"burgerking", name:"ハバネロチキンナゲット",                  category:"サイドメニュー",price:"〜", img:"https://www.burgerking.co.jp/images/menu/web/main/2026/04/14/b468c28d-6730-4d98-8758-49f6160598d3.png", startDate:"〜", isNew:true,  url:"https://www.burgerking.co.jp/event" },
-  { id:41, chainId:"burgerking", name:"ビッグバーレル（3種）",                   category:"サイドメニュー",price:"〜", img:"https://www.burgerking.co.jp/images/menu/web/main/2026/05/27/a3c8646f-5775-4b21-af7e-27a0d8ade1a1.png", startDate:"〜", isNew:true,  url:"https://www.burgerking.co.jp/event" },
-  { id:42, chainId:"burgerking", name:"パイナップル＆ワッフルサンデー",          category:"スイーツ",      price:"〜", img:"https://www.burgerking.co.jp/images/menu/web/main/2026/04/19/dbd821a4-9678-4657-ae15-cb212063e6c1.png", startDate:"〜", isNew:true,  url:"https://www.burgerking.co.jp/event" },
-
-  // ── なか卯 ───────────────────────────────────────────────────
-
-  // ── モスバーガー ─────────────────────────────────────────────
-
-  // ── ゼッテリア（旧ロッテリア）─────────────────────────────
-
-  // ── タリーズコーヒー ─────────────────────────────────────
-
-  // ── サンマルクカフェ ─────────────────────────────────────
-
-  // ── 丸亀製麺 ─────────────────────────────────────────────
-
-  // ── ガスト ───────────────────────────────────────────────
-
-  // ── サブウェイ ───────────────────────────────────────────────
-
-  // ── ファミリーマート ─────────────────────────────────────────
-
-  // ── ローソン ─────────────────────────────────────────────────
-
-  // ── セブン-イレブン ──────────────────────────────────────────
-
-  // ── ファミリーマート スイーツ ────────────────────────────────
-
-  // ── ローソン スイーツ ───────────────────────────────────────
-
-  // ── セブン-イレブン スイーツ ─────────────────────────────────
-
-  // ── ミスタードーナツ ──────────────────────────────────────
-
-  // ── コメダ珈琲 ───────────────────────────────────────────
-  { id:161, chainId:"komeda", name:"コメダのフラッペ〜Kiri〜",         category:"ドリンク", price:"〜", img:KMD+"c07331db-a99e-4235-b720-c653e0d9d91e.jpg", startDate:"〜",     isNew:true,  url:"https://www.komeda.co.jp/news/" },
-  { id:162, chainId:"komeda", name:"カリー祭り",                       category:"カレー",   price:"〜", img:KMD+"438731b1-e5c9-413b-b28b-2d9e5766f637.jpg", startDate:"季節限定", isNew:true,  url:"https://www.komeda.co.jp/news/" },
-];
-
-const CATEGORY_FILTERS = [
-  { label:"すぽて",               cats: null },
-  { label:"バーガー・サンド",     cats: ["バーガー", "サンドイッチ"] },
-  { label:"アイス・スイーツ・ドリンク", cats: ["ドリンク", "スイーツ", "アイス", "ドーナツ", "パイ"] },
-  { label:"スナック・サイドメニュー",   cats: ["ホットスナック", "サイドメニュー", "チキン", "グリル"] },
-  { label:"定食・丼・カレー",     cats: ["定食", "丼", "海鮮丼", "カレー"] },
-  { label:"麺類",                 cats: ["うどん"] },
-  { id:478, chainId:"starbucks", name:"ポテト スープチーノ", category:"ドリンク", price:"¥500", img:"https://asset.watch.impress.co.jp/img/grw/docs/2154/746/top_l.jpg", startDate:"11/13～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2154746.html" },
-  { id:481, chainId:"kfc", name:"ガリマヨ厚切りベーコンチキンバーガー", category:"バーガー", price:"¥620", img:"https://asset.watch.impress.co.jp/img/grw/docs/2155/803/01_l.jpg", startDate:"11/18～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2155803.html" },
-  { id:482, chainId:"kfc", name:"マッケンチーズチキンバーガー", category:"バーガー", price:"¥650", img:"https://asset.watch.impress.co.jp/img/grw/docs/2155/803/02_l.jpg", startDate:"11/18～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2155803.html" },
-  { id:483, chainId:"zetteria", name:"柚子香る 舞茸竜田チキンバーガー", category:"バーガー", price:"¥620", img:"https://asset.watch.impress.co.jp/img/grw/docs/2155/594/01_l.jpg", startDate:"11/18～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2155594.html" },
-  { id:484, chainId:"mcdonalds", name:"マックフルーリー ザクザク いちごのミルフィーユ味", category:"スイーツ", price:"¥380", img:"https://asset.watch.impress.co.jp/img/grw/docs/2155/735/01_l.jpg", startDate:"11/18～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2155735.html" },
-  { id:485, chainId:"sej", name:"お店で焼いた フォカッチーズ", category:"パン", price:"¥315", img:"https://asset.watch.impress.co.jp/img/grw/docs/2155/570/01_l.jpg", startDate:"11/17～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2155570.html" },
-  { id:488, chainId:"sukiya", name:"ねぎ塩豚タン丼", category:"丼", price:"¥780", img:"https://asset.watch.impress.co.jp/img/grw/docs/2156/350/top_l.jpg", startDate:"11/17～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2156350.html" },
-];
 const chainMap = Object.fromEntries(CHAINS.map(c => [c.id, c]));
-
-function ProductImage({ img, chain, name }) {
-  const [err, setErr] = useState(false);
-  if (img && !err) {
-    return html`<div style=${{height:160, overflow:"hidden", background:"#f9f9f9", display:"flex", alignItems:"center", justifyContent:"center"}}>
-      <img
-        src=${img} alt=${name}
-        onError=${() => setErr(true)}
-        style=${{width:"100%", height:"100%", objectFit:"cover", objectPosition:"center"}}
-      />
-    </div>`;
-  }
-  return html`<div style=${{
-    height:160, background:chain.grad,
-    display:"flex", flexDirection:"column",
-    alignItems:"center", justifyContent:"center", gap:6
-  }}>
-    <span style=${{color:"rgba(255,255,255,0.85)", fontSize:13, fontWeight:"bold"}}>${chain.name}</span>
-  </div>`;
-}
-
-function StoresPage({ chainOrder, groupOrder }) {
-  const sortedGroups = (groupOrder || CHAIN_GROUPS.map(g => g.label))
-    .map(label => CHAIN_GROUPS.find(g => g.label === label)).filter(Boolean);
-  return html`<div style=${{padding:"16px"}}>
-    ${sortedGroups.map(group => {
-      const groupChains = chainOrder
-        .filter(id => group.ids.includes(id))
-        .map(id => chainMap[id]);
-      group.ids.forEach(id => { if (!groupChains.find(c => c.id === id)) groupChains.push(chainMap[id]); });
-      return html`<div key=${group.label} style=${{marginBottom:24}}>
-        <div style=${{display:"flex", alignItems:"center", gap:10, marginBottom:12}}>
-          <div style=${{height:2, flex:1, background:"linear-gradient(90deg,"+group.color+",transparent)", borderRadius:1}} />
-          <span style=${{fontSize:14, fontWeight:"bold", color:group.color, background:group.bg,
-            padding:"3px 14px", borderRadius:20, border:"1.5px solid "+group.color+"30"}}>
-            ${group.label}
-          </span>
-          <div style=${{height:2, flex:1, background:"linear-gradient(270deg,"+group.color+",transparent)", borderRadius:1}} />
-        </div>
-        <div class="stores-grid" style=${{display:"grid", gridTemplateColumns:"repeat(2,minmax(0,1fr))", gap:12}}>
-          ${groupChains.map(chain => html`
-            <a key=${chain.id} href=${chain.menuUrl} target="_blank" rel="noopener noreferrer"
-              style=${{textDecoration:"none"}}>
-              <div class="card" style=${{
-                background:"white", borderRadius:14, overflow:"hidden",
-                boxShadow:"0 2px 8px rgba(0,0,0,0.07)",
-                border:"1.5px solid "+chain.bg,
-                transition:"transform .15s, box-shadow .15s", cursor:"pointer"
-              }}>
-                <div style=${{height:6, background:chain.grad}} />
-                <div style=${{padding:"20px 16px 12px", display:"flex", flexDirection:"column", alignItems:"center", gap:10}}>
-                  <div style=${{height:64, width:"100%", display:"flex", alignItems:"center", justifyContent:"center"}}>
-                    ${chain.logoText
-                      ? html`<div style=${{fontFamily:"Impact, 'Arial Black', sans-serif", fontSize:"clamp(14px, 4vw, 28px)", fontWeight:"bold", color:chain.color, letterSpacing:1, userSelect:"none", width:"100%", textAlign:"center", overflow:"hidden", whiteSpace:"nowrap"}}>${chain.logoText}</div>`
-                      : html`<img
-                          src=${chain.logo} alt=${chain.name}
-                          style=${{maxHeight:64, maxWidth:"80%", objectFit:"contain", ...(chain.logoStyle||{})}}
-                          onError=${e => { e.target.style.display="none"; e.target.nextSibling.style.display="flex"; }}
-                        />`
-                    }
-                    <div style=${{display:"none", fontSize: chain.logoText ? "clamp(14px,4vw,26px)" : 36, fontFamily: chain.logoText ? "Impact,'Arial Black',sans-serif" : "inherit", fontWeight:"bold", color: chain.color, alignItems:"center", justifyContent:"center", width:"100%", textAlign:"center"}}>${chain.logoText || chain.emoji}</div>
-                  </div>
-                  <div style=${{fontSize:14, color:"#64748B"}}>期間限定 <strong style=${{color:chain.color}}>${PRODUCTS.filter(p=>p.chainId===chain.id).length}品</strong> 掲載中</div>
-                </div>
-                <div style=${{padding:"10px 16px 14px", display:"flex", alignItems:"center", justifyContent:"space-between", borderTop:"1px solid "+chain.bg}}>
-                  <span style=${{fontSize:14, color:chain.color, fontWeight:"bold"}}>公式メニューを見る</span>
-                  <span style=${{fontSize:14, color:chain.color}}>→</span>
-                </div>
-              </div>
-            </a>
-          `)}
-        </div>
-      </div>`;
-    })}
-  </div>`;
-}
+const { useState } = React;
+const html = htm.bind(React.createElement);
 
 function App() {
-  const [selectedChains, setSelectedChains] = useState(
-    Object.fromEntries(CHAINS.map(c => [c.id, true]))
-  );
-  const [selectedCategory, setSelectedCategory] = useState("すべて");
-  const [chainOrder, setChainOrder] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem('chainOrder') || 'null');
-      const allIds = CHAINS.map(c => c.id);
-      if (saved && saved.length === allIds.length && allIds.every(id => saved.includes(id))) return saved;
-    } catch(e) {}
-    return CHAINS.map(c => c.id);
-  });
-
-  useEffect(() => {
-    localStorage.setItem('chainOrder', JSON.stringify(chainOrder));
-  }, [chainOrder]);
-
-  const [groupOrder, setGroupOrder] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem('groupOrder') || 'null');
-      const allLabels = CHAIN_GROUPS.map(g => g.label);
-      if (saved && saved.length === allLabels.length && allLabels.every(l => saved.includes(l))) return saved;
-    } catch(e) {}
-    return CHAIN_GROUPS.map(g => g.label);
-  });
-  useEffect(() => {
-    localStorage.setItem('groupOrder', JSON.stringify(groupOrder));
-  }, [groupOrder]);
-
-  const [view, setView] = useState("menu");
-  const [filtersOpen, setFiltersOpen] = useState(false);
-  const [dragOver, setDragOver] = useState(null);
-  const dragItem = useRef(null);
-  const [dragGroupOver, setDragGroupOver] = useState(null);
-  const dragGroupItem = useRef(null);
-  const [catOrder, setCatOrder] = useState(() => {
-    try { const s = localStorage.getItem('catOrder'); if(s) return JSON.parse(s); } catch {}
-    return CATEGORY_FILTERS.map(f => f.label);
-  });
-  const [catDragIdx, setCatDragIdx] = useState(null);
-  const [catHoverIdx, setCatHoverIdx] = useState(null);
-  const catLongTimer = useRef(null);
-  const catDragRef = useRef(null);
-  const catHoverRef = useRef(null);
-  const catWasDrag = useRef(false);
-
-  const toggleChain = (id) => setSelectedChains(prev => ({ ...prev, [id]: !prev[id] }));
-
-  const scrollToChain = (id) => {
-    if (!selectedChains[id]) {
-      setSelectedChains(prev => ({ ...prev, [id]: true }));
-      setTimeout(() => {
-        const el = document.getElementById("chain-section-"+id);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 50);
-    } else {
-      const el = document.getElementById("chain-section-"+id);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
-  const catStartPress = (idx) => {
-    catLongTimer.current = setTimeout(() => {
-      if (navigator.vibrate) navigator.vibrate(50);
-      catDragRef.current = idx;
-      setCatDragIdx(idx);
-    }, 500);
-  };
-  const catEndPress = () => {
-    clearTimeout(catLongTimer.current);
-    if (catDragRef.current !== null) {
-      catWasDrag.current = true;
-      const from = catDragRef.current, to = catHoverRef.current;
-      if (to !== null && to !== from) {
-        setCatOrder(prev => {
-          const arr = [...prev];
-          const [item] = arr.splice(from, 1);
-          arr.splice(to, 0, item);
-          try { localStorage.setItem('catOrder', JSON.stringify(arr)); } catch {}
-          return arr;
-        });
-      }
-      catDragRef.current = null; catHoverRef.current = null;
-      setCatDragIdx(null); setCatHoverIdx(null);
-      setTimeout(() => { catWasDrag.current = false; }, 50);
-    }
-  };
-  const catMoveHandler = (e) => {
-    if (catDragRef.current === null) return;
-    const pt = e.touches ? e.touches[0] : e;
-    const el = document.elementFromPoint(pt.clientX, pt.clientY);
-    const btn = el?.closest('[data-catidx]');
-    if (btn) { const idx = Number(btn.dataset.catidx); catHoverRef.current = idx; setCatHoverIdx(idx); }
-  };
-
-  const handleDragStart = (id) => { dragItem.current = id; };
-  const handleDragOver = (e, id) => { e.preventDefault(); setDragOver(id); };
-  const handleDrop = (targetId) => {
-    if (!dragItem.current || dragItem.current === targetId) { setDragOver(null); return; }
-    setChainOrder(prev => {
-      const arr = [...prev];
-      const from = arr.indexOf(dragItem.current);
-      const to   = arr.indexOf(targetId);
-      arr.splice(from, 1);
-      arr.splice(to, 0, dragItem.current);
-      return arr;
-    });
-    dragItem.current = null;
-    setDragOver(null);
-  };
-  const handleDragEnd = () => { dragItem.current = null; setDragOver(null); };
-
-  const handleGroupDragStart = (label) => { dragGroupItem.current = label; };
-  const handleGroupDragOver = (e, label) => { e.preventDefault(); setDragGroupOver(label); };
-  const handleGroupDrop = (targetLabel) => {
-    if (!dragGroupItem.current || dragGroupItem.current === targetLabel) { setDragGroupOver(null); return; }
-    setGroupOrder(prev => {
-      const arr = [...prev];
-      const from = arr.indexOf(dragGroupItem.current);
-      const to   = arr.indexOf(targetLabel);
-      arr.splice(from, 1);
-      arr.splice(to, 0, dragGroupItem.current);
-      return arr;
-    });
-    dragGroupItem.current = null;
-    setDragGroupOver(null);
-  };
-  const handleGroupDragEnd = () => { dragGroupItem.current = null; setDragGroupOver(null); };
-
-  const moveGroupUp = (label) => setGroupOrder(prev => {
-    const idx = prev.indexOf(label);
-    if (idx <= 0) return prev;
-    const arr = [...prev];
-    [arr[idx-1], arr[idx]] = [arr[idx], arr[idx-1]];
-    return arr;
-  });
-  const moveGroupDown = (label) => setGroupOrder(prev => {
-    const idx = prev.indexOf(label);
-    if (idx >= prev.length - 1) return prev;
-    const arr = [...prev];
-    [arr[idx+1], arr[idx]] = [arr[idx], arr[idx+1]];
-    return arr;
-  });
-
-  const filtered = useMemo(() => {
-    const displayOrder = {};
-    let idx = 0;
-    const sortedGroups = groupOrder.map(label => CHAIN_GROUPS.find(g => g.label === label)).filter(Boolean);
-    sortedGroups.forEach(group => {
-      const ordered = chainOrder.filter(id => group.ids.includes(id));
-      group.ids.forEach(id => { if (!ordered.includes(id)) ordered.push(id); });
-      ordered.forEach(id => { displayOrder[id] = idx++; });
-    });
-    return PRODUCTS
-      .filter(p => {
-        const chainOk = selectedChains[p.chainId];
-        const catFilter = CATEGORY_FILTERS.find(f => f.label === selectedCategory);
-        const catOk   = selectedCategory === "すべて" || (catFilter?.cats ?? []).includes(p.category);
-        return chainOk && catOk;
-      })
-      .sort((a, b) => displayOrder[a.chainId] - displayOrder[b.chainId]);
-  }, [selectedChains, selectedCategory, chainOrder, groupOrder]);
-
-  const tabs = [{id:"menu", label:"メニュー"}, {id:"stores", label:"全店舗"}];
-
   return html`
     <div style=${{background:"#F7F8FA", minHeight:"100vh"}}>
-
       <div style=${{background:"linear-gradient(135deg,#1a1a2e,#0f3460)", color:"white", padding:"24px 20px 20px", textAlign:"center"}}>
         <div style=${{fontSize:26, fontWeight:"bold"}}>期間限定メニュー</div>
-        <div style=${{fontSize:12, color:"rgba(255,255,255,0.6)", marginTop:8}}>
-          🔍 ${CHAINS.filter(c => selectedChains[c.id]).length}チェーン・${filtered.length}件表示中・${selectedCategory === "すべて" ? "全カテゴリ" : selectedCategory}
-        </div>
+        <div style=${{fontSize:12, color:"rgba(255,255,255,0.6)", marginTop:8}}>各店舗の新商品・期間限定メニューページへ</div>
       </div>
-
-      <div style=${{background:"white", boxShadow:"0 2px 8px rgba(0,0,0,0.08)", position:"sticky", top:0, zIndex:10}}>
-        <div style=${{display:"flex", alignItems:"center", justifyContent:"space-between",
-          padding:"8px 16px", borderBottom: filtersOpen ? "1px solid #EDF2F7" : "none"}}>
-          <div style=${{display:"flex", gap:6}}>
-            ${tabs.map(tab => html`
-              <button key=${tab.id} onClick=${() => { setView(tab.id); setFiltersOpen(false); }}
-                style=${{padding:"6px 16px", borderRadius:20, border:"none", cursor:"pointer", fontSize:13, fontWeight:"bold",
-                  background: view === tab.id ? "#1a1a2e" : "#EDF2F7",
-                  color: view === tab.id ? "white" : "#64748B",
-                  transition:"all .15s"}}>
-                ${tab.label}
-              </button>
-            `)}
-          </div>
-          ${view === "menu" && html`<button onClick=${() => setFiltersOpen(o => !o)}
-            style=${{padding:"6px 14px", borderRadius:20, border:"1px solid #E2E8F0", background:"none", cursor:"pointer",
-              fontSize:13, color:"#1a1a2e", fontWeight:"bold"}}>
-            フィルター ${filtersOpen ? "▲" : "▼"}
-          </button>`}
-        </div>
-        ${filtersOpen && view === "menu" && html`<div style=${{padding:"12px 16px 14px", maxHeight:"calc(100vh - 120px)", overflowY:"auto"}}>
-              <div style=${{display:"flex", gap:5, flexWrap:"wrap", marginBottom:12}}
-                   onMouseMove=${catMoveHandler}
-                   onMouseUp=${catEndPress}
-                   onTouchMove=${(e) => { e.preventDefault(); catMoveHandler(e); }}
-                   onTouchEnd=${catEndPress}>
-                ${catOrder.map((label, idx) => {
-                  const f = CATEGORY_FILTERS.find(cf => cf.label === label);
-                  if (!f) return null;
-                  const active = selectedCategory === f.label;
-                  const isDragging = catDragIdx === idx;
-                  const isTarget = catHoverIdx === idx && catDragIdx !== null && catDragIdx !== idx;
-                  return html`<button key=${label}
-                    data-catidx=${idx}
-                    onMouseDown=${() => catStartPress(idx)}
-                    onTouchStart=${(e) => { e.preventDefault(); catStartPress(idx); }}
-                    onClick=${() => { if(!catWasDrag.current) { setSelectedCategory(f.label); setFiltersOpen(false); } }}
-                    class="cat-btn"
-                    style=${{padding:"4px 10px", borderRadius:14,
-                      border: isTarget ? "2px dashed #6366F1" : "2px solid transparent",
-                      background: isDragging ? "#6366F1" : active ? "#1a1a2e" : "#EDF2F7",
-                      color: isDragging || active ? "white" : "#4A5568",
-                      fontSize:13, cursor: catDragIdx !== null ? "grabbing" : "pointer",
-                      fontWeight: active ? "bold" : "normal",
-                      opacity: isDragging ? 0.6 : 1,
-                      transform: isDragging ? "scale(1.08)" : "none",
-                      userSelect:"none", touchAction:"none",
-                      transition:"all .15s"}}>
-                    ${f.label}
-                  </button>`;
-                })}
-              </div>
-              <div style=${{marginBottom:10}}>
-                ${groupOrder.map((label, gi) => {
-                  const group = CHAIN_GROUPS.find(g => g.label === label);
-                  if (!group) return null;
-                  const groupChains = chainOrder
-                    .filter(id => group.ids.includes(id))
-                    .map(id => chainMap[id]);
-                  group.ids.forEach(id => {
-                    if (!groupChains.find(c => c.id === id)) groupChains.push(chainMap[id]);
-                  });
-                  const isGDragTarget = dragGroupOver === label;
-                  return html`<div key=${label}
-                    draggable
-                    onDragStart=${() => handleGroupDragStart(label)}
-                    onDragOver=${e => handleGroupDragOver(e, label)}
-                    onDrop=${() => handleGroupDrop(label)}
-                    onDragEnd=${handleGroupDragEnd}
-                    style=${{marginBottom:8, borderRadius:10, padding:"4px 6px",
-                      border: isGDragTarget ? "2px dashed #6366F1" : "2px solid transparent",
-                      background: isGDragTarget ? "#EEF2FF" : "transparent",
-                      opacity: dragGroupItem.current === label ? 0.5 : 1,
-                      transition:"all .15s", cursor:"grab"}}>
-                    <div style=${{display:"flex", alignItems:"center", gap:4, marginBottom:5}}>
-                      <span style=${{fontSize:16, color:"#CBD5E0", userSelect:"none"}}>⠿</span>
-                      <span style=${{fontSize:14, color:"#94A3B8", fontWeight:"bold", letterSpacing:".5px", flex:1}}>
-                        ${label}
-                      </span>
-                      <button onClick=${(e) => { e.stopPropagation(); moveGroupUp(label); }}
-                        disabled=${gi === 0}
-                        style=${{padding:"2px 7px", borderRadius:8, border:"1px solid #CBD5E0",
-                          background: gi === 0 ? "#F7F8FA" : "white", color: gi === 0 ? "#CBD5E0" : "#64748B",
-                          fontSize:12, cursor: gi === 0 ? "default" : "pointer", lineHeight:1}}>
-                        ↑
-                      </button>
-                      <button onClick=${(e) => { e.stopPropagation(); moveGroupDown(label); }}
-                        disabled=${gi === groupOrder.length - 1}
-                        style=${{padding:"2px 7px", borderRadius:8, border:"1px solid #CBD5E0",
-                          background: gi === groupOrder.length - 1 ? "#F7F8FA" : "white",
-                          color: gi === groupOrder.length - 1 ? "#CBD5E0" : "#64748B",
-                          fontSize:12, cursor: gi === groupOrder.length - 1 ? "default" : "pointer", lineHeight:1}}>
-                        ↓
-                      </button>
-                    </div>
-                    <div style=${{display:"flex", gap:6, flexWrap:"wrap"}}>
-                      ${groupChains.map(chain => {
-                        const isDragTarget = dragOver === chain.id;
-                        return html`<button key=${chain.id}
-                          draggable
-                          onDragStart=${(e) => { e.stopPropagation(); handleDragStart(chain.id); }}
-                          onDragOver=${e => { e.stopPropagation(); handleDragOver(e, chain.id); }}
-                          onDrop=${(e) => { e.stopPropagation(); handleDrop(chain.id); }}
-                          onDragEnd=${(e) => { e.stopPropagation(); handleDragEnd(); }}
-                          onClick=${() => { scrollToChain(chain.id); setFiltersOpen(false); }}
-                          class="chain-btn"
-                          style=${{display:"flex", alignItems:"center", gap:4, padding:"5px 11px", borderRadius:16,
-                            border:"2px solid "+(isDragTarget ? "#6366F1" : group.color),
-                            background: isDragTarget ? "#EEF2FF" : group.bg,
-                            color: group.color,
-                            fontWeight:"bold", fontSize:14, cursor:"pointer",
-                            transition:"all .15s",
-                            opacity: dragItem.current === chain.id ? 0.5 : 1}}>
-                          ${chain.name}
-                        </button>`;
-                      })}
-                    </div>
-                  </div>`;
-                })}
-              </div>
-              <div style=${{textAlign:"center", marginTop:10}}>
-                <button onClick=${() => setFiltersOpen(false)}
-                  style=${{padding:"6px 24px", borderRadius:20, border:"1px solid #CBD5E0",
-                    background:"white", color:"#64748B", fontSize:13, cursor:"pointer"}}>
-                  フィルターを閉じる ▲
-                </button>
-              </div>
-            </div>`}
-      </div>
-
-      ${view === "stores" ? html`<${StoresPage} chainOrder=${chainOrder} groupOrder=${groupOrder} />` : html`
-          <div class="product-grid">
-            ${filtered.length === 0 ? html`
-              <div style=${{gridColumn:"1/-1", textAlign:"center", padding:"60px 20px", color:"#94A3B8"}}>
-                <div style=${{fontSize:40, marginBottom:10}}>🔍</div>
-                <div>条件に合う商品が見つかりませんでした</div>
-              </div>
-            ` : filtered.reduce((acc, p, i) => {
-              const chain = chainMap[p.chainId];
-              const prev  = filtered[i - 1];
-              if (!prev || prev.chainId !== p.chainId) {
-                acc.push(html`<div key=${"sep-"+p.chainId} id=${"chain-section-"+p.chainId} style=${{
-                  gridColumn:"1/-1", display:"flex", alignItems:"center", gap:10,
-                  paddingTop: i === 0 ? 0 : 8, scrollMarginTop: 120
-                }}>
-                  <div style=${{height:2, flex:1, background:chain.grad, borderRadius:1, opacity:.4}} />
-                  <span style=${{fontSize:15, fontWeight:"bold", color:chain.color, background:chain.bg,
-                    padding:"4px 14px", borderRadius:20, border:"1.5px solid "+chain.color+"30", whiteSpace:"nowrap"}}>
-                    ${chain.name}
-                  </span>
-                  <div style=${{height:2, flex:1, background:chain.grad, borderRadius:1, opacity:.4}} />
-                </div>`);
-              }
-              acc.push(html`<div key=${p.id}>
-                <div class="card" style=${{
-                  background:"white", borderRadius:14, overflow:"hidden",
-                  boxShadow:"0 2px 8px rgba(0,0,0,0.07)",
-                  border:"1px solid "+chain.bg,
-                  height:"100%", display:"flex", flexDirection:"column",
-                  transition:"transform .15s, box-shadow .15s"
-                }}>
-                  <${ProductImage} img=${p.img} chain=${chain} name=${p.name} />
-                  <div class="card-body" style=${{padding:"10px 10px", flex:1, display:"flex", flexDirection:"column"}}>
-                    <div style=${{display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:7, flexWrap:"wrap", gap:4}}>
-                      <span class="product-badge" style=${{fontSize:13, fontWeight:"bold", color:chain.color, background:chain.bg, padding:"2px 8px", borderRadius:10}}>
-                        ${chain.name}
-                      </span>
-                      <div style=${{display:"flex", gap:4, alignItems:"center"}}>
-                        ${p.isNew && html`<span style=${{fontSize:12, fontWeight:"bold", color:"white", background:"#E53E3E", padding:"2px 6px", borderRadius:8}}>NEW</span>`}
-                        <span style=${{fontSize:13, color:"#718096", background:"#F7F8FA", padding:"2px 7px", borderRadius:10}}>
-                          ${p.category}
-                        </span>
+      <div style=${{padding:"16px"}}>
+        ${CHAIN_GROUPS.map(group => {
+          const groupChains = group.ids.map(id => chainMap[id]).filter(Boolean);
+          return html`<div key=${group.label} style=${{marginBottom:24}}>
+            <div style=${{display:"flex", alignItems:"center", gap:10, marginBottom:12}}>
+              <div style=${{height:2, flex:1, background:"linear-gradient(90deg,"+group.color+",transparent)", borderRadius:1}} />
+              <span style=${{fontSize:14, fontWeight:"bold", color:group.color, background:group.bg,
+                padding:"3px 14px", borderRadius:20, border:"1.5px solid "+group.color+"30"}}>
+                ${group.label}
+              </span>
+              <div style=${{height:2, flex:1, background:"linear-gradient(270deg,"+group.color+",transparent)", borderRadius:1}} />
+            </div>
+            <div style=${{display:"grid", gridTemplateColumns:"repeat(2,minmax(0,1fr))", gap:12}}>
+              ${groupChains.map(chain => html`
+                <a key=${chain.id} href=${chain.url} target="_blank" rel="noopener noreferrer" style=${{textDecoration:"none"}}>
+                  <div class="card" style=${{background:"white", borderRadius:14, overflow:"hidden",
+                    boxShadow:"0 2px 8px rgba(0,0,0,0.07)", border:"1.5px solid "+chain.bg,
+                    transition:"transform .15s, box-shadow .15s", cursor:"pointer"}}>
+                    <div style=${{height:6, background:chain.grad}} />
+                    <div style=${{padding:"20px 16px 12px", display:"flex", flexDirection:"column", alignItems:"center", gap:10}}>
+                      <div style=${{height:64, width:"100%", display:"flex", alignItems:"center", justifyContent:"center"}}>
+                        ${chain.logoText
+                          ? html`<div style=${{fontFamily:"Impact,'Arial Black',sans-serif", fontSize:"clamp(14px,4vw,28px)", fontWeight:"bold", color:chain.color, letterSpacing:1, userSelect:"none", width:"100%", textAlign:"center", overflow:"hidden", whiteSpace:"nowrap"}}>${chain.logoText}</div>`
+                          : html`<img src=${chain.logo} alt=${chain.name}
+                              style=${{maxHeight:64, maxWidth:"80%", objectFit:"contain", ...(chain.logoStyle||{})}}
+                              onError=${e => { e.target.style.display="none"; e.target.nextSibling.style.display="flex"; }}
+                            />`
+                        }
+                        <div style=${{display:"none", fontSize: chain.logoText ? "clamp(14px,4vw,26px)" : 36, fontFamily: chain.logoText ? "Impact,'Arial Black',sans-serif" : "inherit", fontWeight:"bold", color:chain.color, alignItems:"center", justifyContent:"center", width:"100%", textAlign:"center"}}>${chain.logoText || chain.emoji}</div>
                       </div>
+                      <div style=${{fontSize:14, fontWeight:"bold", color:"#1a1a2e"}}>${chain.name}</div>
                     </div>
-                    <div class="product-name" style=${{fontSize:16, fontWeight:"bold", color:"#1A202C", marginBottom:8, lineHeight:1.4, flex:1}}>${p.name}</div>
-                    <div style=${{display:"flex", justifyContent:"space-between", alignItems:"center", paddingTop:8, borderTop:"1px solid #F1F5F9"}}>
-                      <span class="product-price" style=${{fontSize:17, fontWeight:"bold", color:chain.color}}>${p.price}</span>
-                      <div style=${{display:"flex", flexDirection:"column", alignItems:"flex-end", gap:3}}>
-                        <div class="product-date" style=${{fontSize:12, color:"#94A3B8"}}>${p.startDate === "〜" ? "販売中" : p.startDate}</div>
-                        ${p.note && html`<div style=${{fontSize:12, color:"white", background:"#805AD5", padding:"2px 6px", borderRadius:6}}>${p.note}</div>`}
-                      </div>
+                    <div style=${{padding:"10px 16px 14px", display:"flex", alignItems:"center", justifyContent:"space-between", borderTop:"1px solid "+chain.bg}}>
+                      <span style=${{fontSize:14, color:chain.color, fontWeight:"bold"}}>期間限定メニューを見る</span>
+                      <span style=${{fontSize:14, color:chain.color}}>→</span>
                     </div>
                   </div>
-                </div>
-              </div>`);
-              return acc;
-            }, [])}
-          </div>
-
-          <div style=${{padding:"16px", textAlign:"center"}}>
-            <div style=${{fontSize:12, color:"#CBD5E0"}}>
-              各チェーン公式サイトより取得 • データ取得: 2026年12月2日
+                </a>
+              `)}
             </div>
-          </div>
-          <div style=${{position:"fixed", bottom:20, left:"50%", transform:"translateX(-50%)", zIndex:100}}>
-            <button onClick=${() => window.scrollTo({top:0, behavior:"smooth"})}
-              style=${{padding:"10px 18px", borderRadius:24, border:"none", cursor:"pointer",
-                background:"linear-gradient(135deg,#1a1a2e,#0f3460)", color:"white",
-                fontSize:13, fontWeight:"bold", boxShadow:"0 4px 12px rgba(0,0,0,0.25)"}}>
-              ▲ トップへ
-            </button>
-          </div>
-      `}
+          </div>`;
+        })}
+        <div style=${{textAlign:"center", fontSize:11, color:"#94A3B8", marginTop:8, paddingBottom:16}}>各チェーン公式サイトへのリンク集</div>
+      </div>
     </div>
   `;
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
 </script>
 </body>
 </html>
-
