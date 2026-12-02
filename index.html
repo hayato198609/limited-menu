@@ -1,1 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>期間限定メニュー</title>
+<meta name="description" content="マクドナルド・スタバ・吉野家など人気チェーンの期間限定メニューをまとめてチェック">
+<meta name="theme-color" content="#DA291C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="限定メニュー">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm/dist/htm.umd.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Hiragino Sans', 'Meiryo', 'Yu Gothic', sans-serif; background: #F7F8FA; }
+  input, button { font-family: inherit; }
+  a { text-decoration: none; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #f1f1f1; }
+  ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.12) !important; }
+  .chain-btn:hover { opacity: 0.85; }
+  .cat-btn:hover { opacity: 0.8; }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 16px;
+    padding: 8px 16px 32px;
+  }
+  .stores-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  @media (max-width: 600px) {
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 8px 10px 32px;
+    }
+    .card-body {
+      padding: 8px !important;
+    }
+    .card-body .product-name { font-size: 13px !important; }
+    .card-body .product-price { font-size: 14px !important; }
+    .card-body .product-badge { font-size: 11px !important; }
+    .card-body .product-date { font-size: 11px !important; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
 
+<script>
+const { useState, useMemo, useRef, useEffect } = React;
+const html = htm.bind(React.createElement);
+
+const CHAINS = [
+  { id:"mcdonalds",  name:"マクドナルド",   color:"#DA291C", bg:"#FFF0F0", grad:"linear-gradient(135deg,#DA291C,#FF6B35)", emoji:"🍔", url:"https://www.mcdonalds.co.jp/campaign/",                              menuUrl:"https://www.mcdonalds.co.jp/menu/",                                                        logo:"https://www.mcdonalds.co.jp/assets/images/mcd-logo.svg" },
+  { id:"starbucks",  name:"スターバックス", color:"#00704A", bg:"#F0FFF8", grad:"linear-gradient(135deg,#00704A,#1DB954)", emoji:"☕", url:"https://product.starbucks.co.jp/beverage/",                          menuUrl:"https://product.starbucks.co.jp/",                                                         logo:"https://d3vgbguy0yofad.cloudfront.net/common/images/header/logo.svg" },
+  { id:"yoshinoya",  name:"吉野家",         color:"#D4600A", bg:"#FFF5ED", grad:"linear-gradient(135deg,#D4600A,#F4A340)", emoji:"🍚", url:"https://www.yoshinoya.com/menu/gentei",                              menuUrl:"https://www.yoshinoya.com/menu/",                                                          logo:"https://www.yoshinoya.com/assets/images/logo.svg" },
+  { id:"sukiya",     name:"すき家",         color:"#E06B00", bg:"#FFF8F0", grad:"linear-gradient(135deg,#E06B00,#FF9A3C)", emoji:"🥩", url:"https://www.sukiya.jp/news/",                                        menuUrl:"https://www.sukiya.jp/menu/",                                                              logo:"https://www.sukiya.jp/assets/img/common/h_logo.png" },
+  { id:"matsuya",    name:"松屋",           color:"#1A5AA0", bg:"#F0F5FF", grad:"linear-gradient(135deg,#1A5AA0,#4A90D9)", emoji:"🍱", url:"https://www.matsuyafoods.co.jp/matsuya/menu/limited/index.html",    menuUrl:"https://www.matsuyafoods.co.jp/matsuya/menu/",                                             logo:"https://www.matsuyafoods.co.jp/matsuya/img/common/logo.png" },
+  { id:"kfc",        name:"KFC",            color:"#C8102E", bg:"#FFF0F2", grad:"linear-gradient(135deg,#C8102E,#E84040)", emoji:"🍗", url:"https://www.kfc.co.jp/menu/limited",                                 menuUrl:"https://www.kfc.co.jp/menu/",                                                              logo:"https://www.kfc.co.jp/static/media/kfcLogo.492728c6.svg" },
+  { id:"burgerking", name:"バーガーキング", color:"#D62300", bg:"#FFF3F0", grad:"linear-gradient(135deg,#D62300,#FF6900)", emoji:"👑", url:"https://www.burgerking.co.jp/event",                                 menuUrl:"https://www.burgerking.co.jp/menu/",                                                       logo:"https://www.burgerking.co.jp/img/bg_logo.svg" },
+  { id:"nakau",      name:"なか卯",         color:"#C82C2C", bg:"#FFF5F5", grad:"linear-gradient(135deg,#C82C2C,#E85D5D)", emoji:"🥚", url:"https://www.nakau.co.jp/jp/news/",                                   menuUrl:"https://www.nakau.co.jp/jp/menu/",                                                         logo:"https://www.nakau.co.jp/jp/sp/assets/img/top/logo.jpg" },
+  { id:"mosburger",  name:"モスバーガー",   color:"#006633", bg:"#F0FFF4", grad:"linear-gradient(135deg,#006633,#29A329)", emoji:"🍀", url:"https://www.mos.jp/menu/category/?c_id=26",                          menuUrl:"https://www.mos.jp/menu/",                                                                 logo:"https://www.mos.jp/common/svg/logo.svg" },
+  { id:"zetteria",   name:"ゼッテリア",     color:"#E05A00", bg:"#FFF5EE", grad:"linear-gradient(135deg,#E05A00,#FF8C42)", emoji:"🍔", url:"https://www.zetteria.jp/menu/",                                      menuUrl:"https://www.zetteria.jp/menu/",                                                            logo:"https://www.zetteria.jp/images/apple-touch-icon.png" },
+  { id:"tullys",     name:"タリーズ",       color:"#006241", bg:"#F0FFF8", grad:"linear-gradient(135deg,#006241,#009B60)", emoji:"☕", url:"https://www.tullys.co.jp/menu/seasonal_lineup/",                      menuUrl:"https://www.tullys.co.jp/menu/",                                                           logo:"https://www.tullys.co.jp/assets/images/common/header/logo.svg" },
+  { id:"saintmarc",  name:"サンマルクカフェ",color:"#7B3F1E", bg:"#FFF8F2", grad:"linear-gradient(135deg,#7B3F1E,#C47A3A)", emoji:"🥐", url:"https://www.saint-marc-hd.com/saintmarccafe/menu/saintmarccafe/category/seasonal_2/", menuUrl:"https://www.saint-marc-hd.com/saintmarccafe/menu/", logo:"https://www.saint-marc-hd.com/assets/images/saintmarccafe/logo-brown.svg" },
+  { id:"marugame",   name:"丸亀製麺",       color:"#C0392B", bg:"#FFF5F5", grad:"linear-gradient(135deg,#C0392B,#E74C3C)", emoji:"🍜", url:"https://www.marugame-seimen.com/menu/udon/",                         menuUrl:"https://www.marugame-seimen.com/menu/",                                                    logo:"https://jp.marugame.com/icon.svg" },
+  { id:"gusto",      name:"ガスト",         color:"#E65100", bg:"#FFF3E0", grad:"linear-gradient(135deg,#E65100,#FF8F00)", emoji:"🍽️", url:"https://www.skylark.co.jp/gusto/menu/fair2/index.html",              menuUrl:"https://www.skylark.co.jp/gusto/menu/",                                                    logo:"https://www.skylark.co.jp/site_resource/gusto/images/logo.svg" },
+  { id:"subway",     name:"サブウェイ",     color:"#009B3A", bg:"#F0FFF4", grad:"linear-gradient(135deg,#009B3A,#00C851)", emoji:"🥖", url:"https://www.subway.co.jp/menu/sandwich/",                              menuUrl:"https://www.subway.co.jp/menu/",                                                           logo:"https://share.google/images/k9MLMwWj6TkhSQIPW", logoText:"SUBWAY", logoStyle:{maxWidth:"90%", objectFit:"contain", borderRadius:"8px"} },
+  { id:"familymart", name:"ファミリーマート", color:"#2d5bab", bg:"#F0F4FF", grad:"linear-gradient(135deg,#1a3d8f,#2d5bab)", emoji:"🏪", url:"https://www.family.co.jp/goods/", menuUrl:"https://www.family.co.jp/goods/", logo:"https://www.family.co.jp/content/dam/img/logo/sp/logo_fm.png" },
+  { id:"lawson",     name:"ローソン",         color:"#0033A0", bg:"#F0F5FF", grad:"linear-gradient(135deg,#0033A0,#4169E1)", emoji:"🏪", url:"https://www.lawson.co.jp/recommend/", menuUrl:"https://www.lawson.co.jp/recommend/", logo:"https://www.lawson.co.jp/common2015/img/logo_lawson.png" },
+  { id:"sej",          name:"セブン-イレブン",  color:"#007DC3", bg:"#F0F8FF", grad:"linear-gradient(135deg,#00823E,#E8380D)", emoji:"🏪", url:"https://www.sej.co.jp/products/", menuUrl:"https://www.sej.co.jp/products/", logo:"https://www.sej.co.jp/library/common/rn202304/images/common/img_logo.png" },
+  { id:"misterdonut", name:"ミスタードーナツ", color:"#E8380D", bg:"#FFF3F0", grad:"linear-gradient(135deg,#E8380D,#FF6B35)", emoji:"🍩", url:"https://www.misterdonut.jp/m_menu/", menuUrl:"https://www.misterdonut.jp/m_menu/", logo:"https://www.misterdonut.jp/common_2022/images/logo.png" },
+  { id:"komeda",      name:"コメダ珈琲",       color:"#6B4C2A", bg:"#FFF8F2", grad:"linear-gradient(135deg,#6B4C2A,#A0784B)", emoji:"☕", url:"https://www.komeda.co.jp/news/", menuUrl:"https://www.komeda.co.jp/menu/", logo:"https://www.komeda.co.jp/img/logo_header.png" },
+        { id:490, chainId:"yoshinoya", name:"牛スンドゥブチゲ鍋膳", category:"定食", price:"¥954", img:"https://asset.watch.impress.co.jp/img/grw/docs/2158/635/01_l.jpg", startDate:"11/26～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2158635.html" },
+        { id:491, chainId:"burgerking", name:"にんにく・ガーリックチーズバーガー", category:"バーガー", price:"¥460", img:"https://asset.watch.impress.co.jp/img/grw/docs/2159/239/01_l.jpg", startDate:"11/27～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2159239.html" },
+        { id:492, chainId:"mcdonalds", name:"とろ～り3種のチーズのビーフシチューパイ", category:"スイーツ", price:"¥250", img:"https://asset.watch.impress.co.jp/img/grw/docs/2159/410/00_l.jpg", startDate:"12/2～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2159410.html" },
+        { id:493, chainId:"mcdonalds", name:"グラコロ", category:"バーガー", price:"¥460", img:"https://asset.watch.impress.co.jp/img/grw/docs/2157/627/00_l.jpg", startDate:"11/25～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2157627.html" },
+        { id:494, chainId:"mcdonalds", name:"コク旨ボロネーゼグラコロ", category:"バーガー", price:"¥510", img:"https://asset.watch.impress.co.jp/img/grw/docs/2157/627/05_l.jpg", startDate:"11/25～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2157627.html" },
+        { id:495, chainId:"zetteria", name:"ふるポテ 麻辣味 ～麻辣湯仕立て～", category:"ホットスナック", price:"¥380", img:"https://asset.watch.impress.co.jp/img/grw/docs/2160/139/01_l.jpg", startDate:"12/2～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2160139.html" },
+        { id:496, chainId:"zetteria", name:"とろタマローストビーフバーガー", category:"バーガー", price:"¥690", img:"https://asset.watch.impress.co.jp/img/grw/docs/2159/206/02_l.jpg", startDate:"12/2～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2159206.html" },
+        { id:497, chainId:"zetteria", name:"北海道産ごちそうポテト 北海こがね", category:"ホットスナック", price:"¥390", img:"https://asset.watch.impress.co.jp/img/grw/docs/2159/551/01_l.jpg", startDate:"12/2～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2159551.html" },
+        { id:498, chainId:"burgerking", name:"ビッグバーレル アメリカン スモーキーチキン", category:"チキン", price:"¥2900", img:"https://asset.watch.impress.co.jp/img/grw/docs/2158/742/00_l.jpg", startDate:"11/27～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2158742.html" },
+        { id:499, chainId:"kfc", name:"ドゥームバーレル", category:"チキン", price:"¥1650", img:"https://asset.watch.impress.co.jp/img/grw/docs/2158/728/00_l.jpg", startDate:"11/25～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2158728.html" },
+        { id:500, chainId:"marugame", name:"まいたけ天と定番おかずのうどん弁当", category:"うどん", price:"¥590", img:"https://asset.watch.impress.co.jp/img/grw/docs/2158/410/00_l.jpg", startDate:"11/25～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2158410.html" },
+        { id:501, chainId:"saintmarc", name:"サンマルクホットサンド 韓国風プルコギ", category:"サンド", price:"¥620", img:"https://asset.watch.impress.co.jp/img/grw/docs/2158/880/01_l.jpg", startDate:"11/26～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2158880.html" },
+        { id:502, chainId:"lawson", name:"Uchi Café×ゴディバ ショコラロールケーキ", category:"スイーツ", price:"¥430", img:"https://asset.watch.impress.co.jp/img/grw/docs/2159/934/00_l.jpg", startDate:"12/1～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2159934.html" },
+        { id:503, chainId:"misterdonut", name:"ポン・デ・ショコラ クッキー＆生チョコクリーム", category:"スイーツ", price:"¥248", img:"https://asset.watch.impress.co.jp/img/grw/docs/2160/303/00_l.jpg", startDate:"12/2～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2160303.html" },
+        { id:504, chainId:"mcdonalds", name:"ザクザクジューシーマック", category:"バーガー", price:"¥460", img:"https://asset.watch.impress.co.jp/img/grw/docs/2159/852/01_l.jpg", startDate:"11/30～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2159852.html" },
+        { id:505, chainId:"kfc", name:"チキンクリームポットパイ", category:"ホットスナック", price:"¥490", img:"https://asset.watch.impress.co.jp/img/grw/docs/2158/114/01_l.jpg", startDate:"11/25～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2158114.html" },
+        { id:506, chainId:"starbucks", name:"ストロベリー ルージュ フラペチーノ", category:"ドリンク", price:"¥776", img:"https://asset.watch.impress.co.jp/img/grw/docs/2160/382/00_l.jpg", startDate:"12/4～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2160382.html" },
+        { id:507, chainId:"sukiya", name:"おんたまビビンバ牛丼", category:"丼", price:"¥830", img:"https://asset.watch.impress.co.jp/img/grw/docs/2160/758/01_l.jpg", startDate:"12/8～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2160758.html" },
+        { id:508, chainId:"marugame", name:"鬼滅の刃コラボ 竈門炭治郎市松羽織かき揚げ", category:"うどん", price:"¥320", img:"https://asset.watch.impress.co.jp/img/grw/docs/2160/224/00_l.jpg", startDate:"12/8～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2160224.html" },
+        { id:509, chainId:"familymart", name:"ファミマがチョコだらけ！ ショコラスイーツフェア", category:"スイーツ", price:"¥285", img:"https://asset.watch.impress.co.jp/img/grw/docs/2160/364/00_l.jpg", startDate:"12/1～", isNew:true, url:"https://gourmet.watch.impress.co.jp/docs/news/2160364.html" },
+];
+
+const CHAIN_GROUPS = [
+  { label:"バーガー",   ids:["mcdonalds","kfc","burgerking","mosburger","zetteria","subway"], color:"#C8102E", bg:"#FFF0F2" },
+  { label:"牛丼・麺",   ids:["yoshinoya","sukiya","matsuya","nakau","marugame"],            color:"#B45309", bg:"#FFFBEB" },
+  { label:"ファミレス", ids:["gusto"],                                                      color:"#E65100", bg:"#FFF3E0" },
+  { label:"カフェ・スイーツ", ids:["starbucks","tullys","saintmarc","komeda","misterdonut"], color:"#00704A", bg:"#F0FFF8" },
+  { label:"コンビニ",   ids:["familymart","lawson","sej"],                                  color:"#0033A0", bg:"#F0F5FF" },
+];
+const chainMap = Object.fromEntries(CHAINS.map(c => [c.id, c]));
+
+function App() {
+  const [groups, setGroups] = useState(CHAIN_GROUPS.map(g => ({...g, ids:[...g.ids]})));
+  const [dragActive, setDragActive] = useState(null);
+  const [dropTarget, setDropTarget] = useState(null);
+  const drag = useRef(null);
+  const lastMoved = useRef(false);
+
+  function moveCat(idx, dir) {
+    const ng = [...groups];
+    const t = idx + dir;
+    if (t < 0 || t >= ng.length) return;
+    [ng[idx], ng[t]] = [ng[t], ng[idx]];
+    setGroups(ng);
+  }
+
+  function pDown(e, ci, si) {
+    drag.current = {ci, si, x:e.clientX, y:e.clientY, moved:false};
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+
+  function pMove(e) {
+    if (!drag.current) return;
+    const dx = e.clientX-drag.current.x, dy = e.clientY-drag.current.y;
+    if (!drag.current.moved && dx*dx+dy*dy < 64) return;
+    e.preventDefault();
+    if (!drag.current.moved) { drag.current.moved = true; setDragActive({ci:drag.current.ci, si:drag.current.si}); }
+    const els = document.elementsFromPoint(e.clientX, e.clientY);
+    for (const el of els) {
+      const c = el.dataset.ci, s = el.dataset.si;
+      if (c !== undefined && s !== undefined && !(+c===drag.current.ci && +s===drag.current.si)) {
+        setDropTarget({ci:+c, si:+s}); return;
+      }
+    }
+    setDropTarget(null);
+  }
+
+  function pUp() {
+    lastMoved.current = drag.current?.moved || false;
+    if (lastMoved.current && dropTarget && drag.current.ci===dropTarget.ci && drag.current.si!==dropTarget.si) {
+      const ng = [...groups];
+      const ids = [...ng[drag.current.ci].ids];
+      const [mv] = ids.splice(drag.current.si, 1);
+      ids.splice(dropTarget.si, 0, mv);
+      ng[drag.current.ci] = {...ng[drag.current.ci], ids};
+      setGroups(ng);
+    }
+    drag.current = null; setDragActive(null); setDropTarget(null);
+  }
+
+  return html`
+    <div style=${{background:"#F7F8FA", minHeight:"100vh"}}>
+      <div style=${{background:"linear-gradient(135deg,#1a1a2e,#0f3460)", color:"white", padding:"24px 20px 20px", textAlign:"center"}}>
+        <div style=${{fontSize:26, fontWeight:"bold"}}>期間限定メニュー</div>
+        <div style=${{fontSize:12, color:"rgba(255,255,255,0.6)", marginTop:8}}>各店舗の新商品・期間限定メニューページへ</div>
+      </div>
+      <div style=${{padding:"16px"}}>
+        ${groups.map((group, gIdx) => {
+          const groupChains = group.ids.map(id => chainMap[id]).filter(Boolean);
+          return html`<div key=${group.label} style=${{marginBottom:24}}>
+            <div style=${{display:"flex", alignItems:"center", gap:8, marginBottom:12}}>
+              <div style=${{display:"flex", flexDirection:"column", gap:2}}>
+                <button onClick=${()=>moveCat(gIdx,-1)} disabled=${gIdx===0}
+                  style=${{background:"none", border:"none", padding:"2px 6px", lineHeight:1,
+                    fontSize:16, cursor:gIdx===0?"default":"pointer", color:gIdx===0?"#CBD5E1":group.color}}>▲</button>
+                <button onClick=${()=>moveCat(gIdx,1)} disabled=${gIdx===groups.length-1}
+                  style=${{background:"none", border:"none", padding:"2px 6px", lineHeight:1,
+                    fontSize:16, cursor:gIdx===groups.length-1?"default":"pointer",
+                    color:gIdx===groups.length-1?"#CBD5E1":group.color}}>▼</button>
+              </div>
+              <div style=${{height:2, flex:1, background:"linear-gradient(90deg,"+group.color+",transparent)", borderRadius:1}}/>
+              <span style=${{fontSize:14, fontWeight:"bold", color:group.color, background:group.bg,
+                padding:"3px 14px", borderRadius:20, border:"1.5px solid "+group.color+"30"}}>
+                ${group.label}
+              </span>
+              <div style=${{height:2, flex:1, background:"linear-gradient(270deg,"+group.color+",transparent)", borderRadius:1}}/>
+            </div>
+            <div style=${{display:"grid", gridTemplateColumns:"repeat(2,minmax(0,1fr))", gap:12}}>
+              ${groupChains.map((chain, sIdx) => {
+                const isDragging = dragActive?.ci===gIdx && dragActive?.si===sIdx;
+                const isOver = dropTarget?.ci===gIdx && dropTarget?.si===sIdx && !isDragging;
+                return html`
+                  <div key=${chain.id} data-ci=${gIdx} data-si=${sIdx}
+                    onPointerDown=${e=>pDown(e,gIdx,sIdx)}
+                    onPointerMove=${pMove}
+                    onPointerUp=${pUp}
+                    style=${{touchAction:"none", userSelect:"none",
+                      opacity:isDragging?0.4:1,
+                      outline:isOver?"3px dashed "+group.color:"none",
+                      borderRadius:14, cursor:"grab"}}>
+                    <a href=${chain.menuUrl} target="_blank" rel="noopener noreferrer"
+                      style=${{textDecoration:"none", display:"block"}}
+                      onClick=${e=>{if(lastMoved.current){lastMoved.current=false;e.preventDefault();}}}>
+                      <div class="card" style=${{background:"white", borderRadius:14, overflow:"hidden",
+                        boxShadow:"0 2px 8px rgba(0,0,0,0.07)", border:"1.5px solid "+chain.bg,
+                        transition:"transform .15s, box-shadow .15s"}}>
+                        <div style=${{height:6, background:chain.grad}}/>
+                        <div style=${{padding:"20px 16px 12px", display:"flex", flexDirection:"column", alignItems:"center", gap:10}}>
+                          <div style=${{height:64, width:"100%", display:"flex", alignItems:"center", justifyContent:"center"}}>
+                            ${chain.logoText
+                              ? html`<div style=${{fontFamily:"Impact,'Arial Black',sans-serif", fontSize:"clamp(14px,4vw,28px)", fontWeight:"bold", color:chain.color, letterSpacing:1, userSelect:"none", width:"100%", textAlign:"center", overflow:"hidden", whiteSpace:"nowrap"}}>${chain.logoText}</div>`
+                              : html`<img src=${chain.logo} alt=${chain.name}
+                                  style=${{maxHeight:64, maxWidth:"80%", objectFit:"contain", ...(chain.logoStyle||{})}}
+                                  onError=${e=>{e.target.style.display="none";e.target.nextSibling.style.display="flex";}}
+                                />`
+                            }
+                            <div style=${{display:"none", fontSize:chain.logoText?"clamp(14px,4vw,26px)":36, fontFamily:chain.logoText?"Impact,'Arial Black',sans-serif":"inherit", fontWeight:"bold", color:chain.color, alignItems:"center", justifyContent:"center", width:"100%", textAlign:"center"}}>${chain.logoText||chain.emoji}</div>
+                          </div>
+                          <div style=${{fontSize:14, fontWeight:"bold", color:"#1a1a2e"}}>${chain.name}</div>
+                        </div>
+                        <div style=${{padding:"10px 16px 14px", display:"flex", alignItems:"center", justifyContent:"space-between", borderTop:"1px solid "+chain.bg}}>
+                          <span style=${{fontSize:14, color:chain.color, fontWeight:"bold"}}>メニューを見る</span>
+                          <span style=${{fontSize:14, color:chain.color}}>→</span>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                `;
+              })}
+            </div>
+          </div>`;
+        })}
+        <div style=${{textAlign:"center", fontSize:11, color:"#94A3B8", marginTop:8, paddingBottom:16}}>各チェーン公式サイトへのリンク集</div>
+      </div>
+    </div>
+  `;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+</script>
+</body>
+</html>
