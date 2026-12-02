@@ -109,6 +109,54 @@ const CHAIN_GROUPS = [
 const chainMap = Object.fromEntries(CHAINS.map(c => [c.id, c]));
 
 function App() {
+  const [groups, setGroups] = useState(CHAIN_GROUPS.map(g => ({...g, ids:[...g.ids]})));
+  const [dragActive, setDragActive] = useState(null);
+  const [dropTarget, setDropTarget] = useState(null);
+  const drag = useRef(null);
+  const lastMoved = useRef(false);
+
+  function moveCat(idx, dir) {
+    const ng = [...groups];
+    const t = idx + dir;
+    if (t < 0 || t >= ng.length) return;
+    [ng[idx], ng[t]] = [ng[t], ng[idx]];
+    setGroups(ng);
+  }
+
+  function pDown(e, ci, si) {
+    drag.current = {ci, si, x:e.clientX, y:e.clientY, moved:false};
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+
+  function pMove(e) {
+    if (!drag.current) return;
+    const dx = e.clientX-drag.current.x, dy = e.clientY-drag.current.y;
+    if (!drag.current.moved && dx*dx+dy*dy < 64) return;
+    e.preventDefault();
+    if (!drag.current.moved) { drag.current.moved = true; setDragActive({ci:drag.current.ci, si:drag.current.si}); }
+    const els = document.elementsFromPoint(e.clientX, e.clientY);
+    for (const el of els) {
+      const c = el.dataset.ci, s = el.dataset.si;
+      if (c !== undefined && s !== undefined && !(+c===drag.current.ci && +s===drag.current.si)) {
+        setDropTarget({ci:+c, si:+s}); return;
+      }
+    }
+    setDropTarget(null);
+  }
+
+  function pUp() {
+    lastMoved.current = drag.current?.moved || false;
+    if (lastMoved.current && dropTarget && drag.current.ci===dropTarget.ci && drag.current.si!==dropTarget.si) {
+      const ng = [...groups];
+      const ids = [...ng[drag.current.ci].ids];
+      const [mv] = ids.splice(drag.current.si, 1);
+      ids.splice(dropTarget.si, 0, mv);
+      ng[drag.current.ci] = {...ng[drag.current.ci], ids};
+      setGroups(ng);
+    }
+    drag.current = null; setDragActive(null); setDropTarget(null);
+  }
+
   return html`
     <div style=${{background:"#F7F8FA", minHeight:"100vh"}}>
       <div style=${{background:"linear-gradient(135deg,#1a1a2e,#0f3460)", color:"white", padding:"24px 20px 20px", textAlign:"center"}}>
@@ -116,44 +164,68 @@ function App() {
         <div style=${{fontSize:12, color:"rgba(255,255,255,0.6)", marginTop:8}}>各店舗の新商品・期間限定メニューページへ</div>
       </div>
       <div style=${{padding:"16px"}}>
-        ${CHAIN_GROUPS.map(group => {
+        ${groups.map((group, gIdx) => {
           const groupChains = group.ids.map(id => chainMap[id]).filter(Boolean);
           return html`<div key=${group.label} style=${{marginBottom:24}}>
-            <div style=${{display:"flex", alignItems:"center", gap:10, marginBottom:12}}>
-              <div style=${{height:2, flex:1, background:"linear-gradient(90deg,"+group.color+",transparent)", borderRadius:1}} />
+            <div style=${{display:"flex", alignItems:"center", gap:8, marginBottom:12}}>
+              <div style=${{display:"flex", flexDirection:"column", gap:2}}>
+                <button onClick=${()=>moveCat(gIdx,-1)} disabled=${gIdx===0}
+                  style=${{background:"none", border:"none", padding:"2px 6px", lineHeight:1,
+                    fontSize:16, cursor:gIdx===0?"default":"pointer", color:gIdx===0?"#CBD5E1":group.color}}>▲</button>
+                <button onClick=${()=>moveCat(gIdx,1)} disabled=${gIdx===groups.length-1}
+                  style=${{background:"none", border:"none", padding:"2px 6px", lineHeight:1,
+                    fontSize:16, cursor:gIdx===groups.length-1?"default":"pointer",
+                    color:gIdx===groups.length-1?"#CBD5E1":group.color}}>▼</button>
+              </div>
+              <div style=${{height:2, flex:1, background:"linear-gradient(90deg,"+group.color+",transparent)", borderRadius:1}}/>
               <span style=${{fontSize:14, fontWeight:"bold", color:group.color, background:group.bg,
                 padding:"3px 14px", borderRadius:20, border:"1.5px solid "+group.color+"30"}}>
                 ${group.label}
               </span>
-              <div style=${{height:2, flex:1, background:"linear-gradient(270deg,"+group.color+",transparent)", borderRadius:1}} />
+              <div style=${{height:2, flex:1, background:"linear-gradient(270deg,"+group.color+",transparent)", borderRadius:1}}/>
             </div>
             <div style=${{display:"grid", gridTemplateColumns:"repeat(2,minmax(0,1fr))", gap:12}}>
-              ${groupChains.map(chain => html`
-                <a key=${chain.id} href=${chain.url} target="_blank" rel="noopener noreferrer" style=${{textDecoration:"none"}}>
-                  <div class="card" style=${{background:"white", borderRadius:14, overflow:"hidden",
-                    boxShadow:"0 2px 8px rgba(0,0,0,0.07)", border:"1.5px solid "+chain.bg,
-                    transition:"transform .15s, box-shadow .15s", cursor:"pointer"}}>
-                    <div style=${{height:6, background:chain.grad}} />
-                    <div style=${{padding:"20px 16px 12px", display:"flex", flexDirection:"column", alignItems:"center", gap:10}}>
-                      <div style=${{height:64, width:"100%", display:"flex", alignItems:"center", justifyContent:"center"}}>
-                        ${chain.logoText
-                          ? html`<div style=${{fontFamily:"Impact,'Arial Black',sans-serif", fontSize:"clamp(14px,4vw,28px)", fontWeight:"bold", color:chain.color, letterSpacing:1, userSelect:"none", width:"100%", textAlign:"center", overflow:"hidden", whiteSpace:"nowrap"}}>${chain.logoText}</div>`
-                          : html`<img src=${chain.logo} alt=${chain.name}
-                              style=${{maxHeight:64, maxWidth:"80%", objectFit:"contain", ...(chain.logoStyle||{})}}
-                              onError=${e => { e.target.style.display="none"; e.target.nextSibling.style.display="flex"; }}
-                            />`
-                        }
-                        <div style=${{display:"none", fontSize:chain.logoText?"clamp(14px,4vw,26px)":36, fontFamily:chain.logoText?"Impact,'Arial Black',sans-serif":"inherit", fontWeight:"bold", color:chain.color, alignItems:"center", justifyContent:"center", width:"100%", textAlign:"center"}}>${chain.logoText||chain.emoji}</div>
+              ${groupChains.map((chain, sIdx) => {
+                const isDragging = dragActive?.ci===gIdx && dragActive?.si===sIdx;
+                const isOver = dropTarget?.ci===gIdx && dropTarget?.si===sIdx && !isDragging;
+                return html`
+                  <div key=${chain.id} data-ci=${gIdx} data-si=${sIdx}
+                    onPointerDown=${e=>pDown(e,gIdx,sIdx)}
+                    onPointerMove=${pMove}
+                    onPointerUp=${pUp}
+                    style=${{touchAction:"none", userSelect:"none",
+                      opacity:isDragging?0.4:1,
+                      outline:isOver?"3px dashed "+group.color:"none",
+                      borderRadius:14, cursor:"grab"}}>
+                    <a href=${chain.url} target="_blank" rel="noopener noreferrer"
+                      style=${{textDecoration:"none", display:"block"}}
+                      onClick=${e=>{if(lastMoved.current){lastMoved.current=false;e.preventDefault();}}}>
+                      <div class="card" style=${{background:"white", borderRadius:14, overflow:"hidden",
+                        boxShadow:"0 2px 8px rgba(0,0,0,0.07)", border:"1.5px solid "+chain.bg,
+                        transition:"transform .15s, box-shadow .15s"}}>
+                        <div style=${{height:6, background:chain.grad}}/>
+                        <div style=${{padding:"20px 16px 12px", display:"flex", flexDirection:"column", alignItems:"center", gap:10}}>
+                          <div style=${{height:64, width:"100%", display:"flex", alignItems:"center", justifyContent:"center"}}>
+                            ${chain.logoText
+                              ? html`<div style=${{fontFamily:"Impact,'Arial Black',sans-serif", fontSize:"clamp(14px,4vw,28px)", fontWeight:"bold", color:chain.color, letterSpacing:1, userSelect:"none", width:"100%", textAlign:"center", overflow:"hidden", whiteSpace:"nowrap"}}>${chain.logoText}</div>`
+                              : html`<img src=${chain.logo} alt=${chain.name}
+                                  style=${{maxHeight:64, maxWidth:"80%", objectFit:"contain", ...(chain.logoStyle||{})}}
+                                  onError=${e=>{e.target.style.display="none";e.target.nextSibling.style.display="flex";}}
+                                />`
+                            }
+                            <div style=${{display:"none", fontSize:chain.logoText?"clamp(14px,4vw,26px)":36, fontFamily:chain.logoText?"Impact,'Arial Black',sans-serif":"inherit", fontWeight:"bold", color:chain.color, alignItems:"center", justifyContent:"center", width:"100%", textAlign:"center"}}>${chain.logoText||chain.emoji}</div>
+                          </div>
+                          <div style=${{fontSize:14, fontWeight:"bold", color:"#1a1a2e"}}>${chain.name}</div>
+                        </div>
+                        <div style=${{padding:"10px 16px 14px", display:"flex", alignItems:"center", justifyContent:"space-between", borderTop:"1px solid "+chain.bg}}>
+                          <span style=${{fontSize:14, color:chain.color, fontWeight:"bold"}}>期間限定メニューを見る</span>
+                          <span style=${{fontSize:14, color:chain.color}}>→</span>
+                        </div>
                       </div>
-                      <div style=${{fontSize:14, fontWeight:"bold", color:"#1a1a2e"}}>${chain.name}</div>
-                    </div>
-                    <div style=${{padding:"10px 16px 14px", display:"flex", alignItems:"center", justifyContent:"space-between", borderTop:"1px solid "+chain.bg}}>
-                      <span style=${{fontSize:14, color:chain.color, fontWeight:"bold"}}>期間限定メニューを見る</span>
-                      <span style=${{fontSize:14, color:chain.color}}>→</span>
-                    </div>
+                    </a>
                   </div>
-                </a>
-              `)}
+                `;
+              })}
             </div>
           </div>`;
         })}
