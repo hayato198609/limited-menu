@@ -123,38 +123,67 @@ function App() {
     setGroups(ng);
   }
 
+  const timer = useRef(null);
+  const dropRef = useRef(null);
+
+  useEffect(() => {
+    const block = ev => { if (drag.current && drag.current.active) ev.preventDefault(); };
+    document.addEventListener('touchmove', block, {passive:false});
+    return () => document.removeEventListener('touchmove', block);
+  }, []);
+
+  function clearAll() {
+    clearTimeout(timer.current);
+    drag.current = null; dropRef.current = null;
+    setDragActive(null); setDropTarget(null);
+  }
+
   function pDown(e, ci, si) {
-    drag.current = {ci, si, x:e.clientX, y:e.clientY, moved:false};
-    e.currentTarget.setPointerCapture(e.pointerId);
+    clearTimeout(timer.current);
+    const target = e.currentTarget, pid = e.pointerId;
+    drag.current = {ci, si, x:e.clientX, y:e.clientY, active:false};
+    timer.current = setTimeout(() => {
+      if (!drag.current) return;
+      drag.current.active = true;
+      try { target.setPointerCapture(pid); } catch(_) {}
+      if (navigator.vibrate) navigator.vibrate(30);
+      setDragActive({ci, si});
+    }, 450);
   }
 
   function pMove(e) {
-    if (!drag.current) return;
-    const dx = e.clientX-drag.current.x, dy = e.clientY-drag.current.y;
-    if (!drag.current.moved && dx*dx+dy*dy < 64) return;
+    const d = drag.current;
+    if (!d) return;
+    if (!d.active) {
+      const dx = e.clientX-d.x, dy = e.clientY-d.y;
+      if (dx*dx+dy*dy > 100) { clearTimeout(timer.current); drag.current = null; }
+      return;
+    }
     e.preventDefault();
-    if (!drag.current.moved) { drag.current.moved = true; setDragActive({ci:drag.current.ci, si:drag.current.si}); }
     const els = document.elementsFromPoint(e.clientX, e.clientY);
     for (const el of els) {
-      const c = el.dataset.ci, s = el.dataset.si;
-      if (c !== undefined && s !== undefined && !(+c===drag.current.ci && +s===drag.current.si)) {
-        setDropTarget({ci:+c, si:+s}); return;
+      const c = el.dataset && el.dataset.ci, s = el.dataset && el.dataset.si;
+      if (c !== undefined && s !== undefined && !(+c===d.ci && +s===d.si)) {
+        dropRef.current = {ci:+c, si:+s}; setDropTarget({ci:+c, si:+s}); return;
       }
     }
-    setDropTarget(null);
+    dropRef.current = null; setDropTarget(null);
   }
 
   function pUp() {
-    lastMoved.current = drag.current?.moved || false;
-    if (lastMoved.current && dropTarget && drag.current.ci===dropTarget.ci && drag.current.si!==dropTarget.si) {
+    clearTimeout(timer.current);
+    const d = drag.current, t = dropRef.current;
+    lastMoved.current = !!(d && d.active);
+    if (d && d.active && t && d.ci===t.ci && d.si!==t.si) {
       const ng = [...groups];
-      const ids = [...ng[drag.current.ci].ids];
-      const [mv] = ids.splice(drag.current.si, 1);
-      ids.splice(dropTarget.si, 0, mv);
-      ng[drag.current.ci] = {...ng[drag.current.ci], ids};
+      const ids = [...ng[d.ci].ids];
+      const [mv] = ids.splice(d.si, 1);
+      ids.splice(t.si, 0, mv);
+      ng[d.ci] = {...ng[d.ci], ids};
       setGroups(ng);
     }
-    drag.current = null; setDragActive(null); setDropTarget(null);
+    clearAll();
+    if (lastMoved.current) setTimeout(() => { lastMoved.current = false; }, 300);
   }
 
   return html`
@@ -192,11 +221,11 @@ function App() {
                   <div key=${chain.id} data-ci=${gIdx} data-si=${sIdx}
                     onPointerDown=${e=>pDown(e,gIdx,sIdx)}
                     onPointerMove=${pMove}
-                    onPointerUp=${pUp}
-                    style=${{touchAction:"none", userSelect:"none",
+                    onPointerUp=${pUp} onPointerCancel=${clearAll} onContextMenu=${ev=>ev.preventDefault()}
+                    style=${{userSelect:"none", WebkitUserSelect:"none", WebkitTouchCallout:"none",
                       opacity:isDragging?0.4:1,
                       outline:isOver?"3px dashed "+group.color:"none",
-                      borderRadius:14, cursor:"grab"}}>
+                      borderRadius:14, cursor:isDragging?"grabbing":"pointer"}}>
                     <a href=${chain.menuUrl} target="_blank" rel="noopener noreferrer"
                       style=${{textDecoration:"none", display:"block"}}
                       onClick=${e=>{if(lastMoved.current){lastMoved.current=false;e.preventDefault();}}}>
