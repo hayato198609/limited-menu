@@ -71,6 +71,10 @@ const CHAINS = [
   { id:"saintmarc",  name:"サンマルクカフェ",color:"#7B3F1E", bg:"#FFF8F2", grad:"linear-gradient(135deg,#7B3F1E,#C47A3A)", emoji:"🥐", url:"https://www.saint-marc-hd.com/saintmarccafe/menu/saintmarccafe/category/seasonal_2/", menuUrl:"https://www.saint-marc-hd.com/saintmarccafe/menu/", logo:"https://www.saint-marc-hd.com/assets/images/saintmarccafe/logo-brown.svg" },
   { id:"marugame",   name:"丸亀製麺",       color:"#C0392B", bg:"#FFF5F5", grad:"linear-gradient(135deg,#C0392B,#E74C3C)", emoji:"🍜", url:"https://www.marugame-seimen.com/menu/udon/",                         menuUrl:"https://www.marugame-seimen.com/menu/",                                                    logo:"https://jp.marugame.com/icon.svg" },
   { id:"gusto",      name:"ガスト",         color:"#E65100", bg:"#FFF3E0", grad:"linear-gradient(135deg,#E65100,#FF8F00)", emoji:"🍽️", url:"https://www.skylark.co.jp/gusto/menu/fair2/index.html",              menuUrl:"https://www.skylark.co.jp/gusto/menu/",                                                    logo:"https://www.skylark.co.jp/site_resource/gusto/images/logo.svg" },
+  { id:"cocos", name:"COCO'S", color:"#D32F2F", bg:"#FFEBEE", grad:"linear-gradient(135deg,#D32F2F,#FF7043)", emoji:"🍽️", url:"https://www.cocos-jpn.co.jp/menu/", menuUrl:"https://www.cocos-jpn.co.jp/menu/", logo:"", logoText:"COCO'S" },
+  { id:"joyfull", name:"ジョイフル", color:"#E53935", bg:"#FFF3F0", grad:"linear-gradient(135deg,#E53935,#FB8C00)", emoji:"🍽️", url:"https://www.joyfull.co.jp/menu", menuUrl:"https://www.joyfull.co.jp/menu", logo:"https://files.joyfull.co.jp/assets/front/img/joyfull-logo-cut.png" },
+  { id:"royalhost", name:"ロイヤルホスト", color:"#8B1A1A", bg:"#FBEFEF", grad:"linear-gradient(135deg,#8B1A1A,#C0392B)", emoji:"🍽️", url:"https://www.royalhost.jp/menu/", menuUrl:"https://www.royalhost.jp/menu/", logo:"", logoText:"ROYAL HOST" },
+  { id:"doutor", name:"ドトール", color:"#6D3B1F", bg:"#F7EEE8", grad:"linear-gradient(135deg,#6D3B1F,#A9683B)", emoji:"☕", url:"https://www.doutor.co.jp/dcs/menu/", menuUrl:"https://www.doutor.co.jp/dcs/menu/", logo:"", logoText:"DOUTOR" },
   { id:"subway",     name:"サブウェイ",     color:"#009B3A", bg:"#F0FFF4", grad:"linear-gradient(135deg,#009B3A,#00C851)", emoji:"🥖", url:"https://www.subway.co.jp/menu/sandwich/",                              menuUrl:"https://www.subway.co.jp/menu/",                                                           logo:"https://share.google/images/k9MLMwWj6TkhSQIPW", logoText:"SUBWAY", logoStyle:{maxWidth:"90%", objectFit:"contain", borderRadius:"8px"} },
   { id:"familymart", name:"ファミリーマート", color:"#2d5bab", bg:"#F0F4FF", grad:"linear-gradient(135deg,#1a3d8f,#2d5bab)", emoji:"🏪", url:"https://www.family.co.jp/goods/", menuUrl:"https://www.family.co.jp/goods/", logo:"https://www.family.co.jp/content/dam/img/logo/sp/logo_fm.png" },
   { id:"lawson",     name:"ローソン",         color:"#0033A0", bg:"#F0F5FF", grad:"linear-gradient(135deg,#0033A0,#4169E1)", emoji:"🏪", url:"https://www.lawson.co.jp/recommend/", menuUrl:"https://www.lawson.co.jp/recommend/", logo:"https://www.lawson.co.jp/common2015/img/logo_lawson.png" },
@@ -102,8 +106,8 @@ const CHAINS = [
 const CHAIN_GROUPS = [
   { label:"バーガー",   ids:["mcdonalds","kfc","burgerking","mosburger","zetteria","subway"], color:"#C8102E", bg:"#FFF0F2" },
   { label:"牛丼・麺",   ids:["yoshinoya","sukiya","matsuya","nakau","marugame"],            color:"#B45309", bg:"#FFFBEB" },
-  { label:"ファミレス", ids:["gusto"],                                                      color:"#E65100", bg:"#FFF3E0" },
-  { label:"カフェ・スイーツ", ids:["starbucks","tullys","saintmarc","komeda","misterdonut"], color:"#00704A", bg:"#F0FFF8" },
+  { label:"ファミレス", ids:["gusto","cocos","joyfull","royalhost"],                                                      color:"#E65100", bg:"#FFF3E0" },
+  { label:"カフェ・スイーツ", ids:["starbucks","tullys","saintmarc","komeda","misterdonut","doutor"], color:"#00704A", bg:"#F0FFF8" },
   { label:"コンビニ",   ids:["familymart","lawson","sej"],                                  color:"#0033A0", bg:"#F0F5FF" },
 ];
 const chainMap = Object.fromEntries(CHAINS.map(c => [c.id, c]));
@@ -123,67 +127,38 @@ function App() {
     setGroups(ng);
   }
 
-  const timer = useRef(null);
-  const dropRef = useRef(null);
-
-  useEffect(() => {
-    const block = ev => { if (drag.current && drag.current.active) ev.preventDefault(); };
-    document.addEventListener('touchmove', block, {passive:false});
-    return () => document.removeEventListener('touchmove', block);
-  }, []);
-
-  function clearAll() {
-    clearTimeout(timer.current);
-    drag.current = null; dropRef.current = null;
-    setDragActive(null); setDropTarget(null);
-  }
-
   function pDown(e, ci, si) {
-    clearTimeout(timer.current);
-    const target = e.currentTarget, pid = e.pointerId;
-    drag.current = {ci, si, x:e.clientX, y:e.clientY, active:false};
-    timer.current = setTimeout(() => {
-      if (!drag.current) return;
-      drag.current.active = true;
-      try { target.setPointerCapture(pid); } catch(_) {}
-      if (navigator.vibrate) navigator.vibrate(30);
-      setDragActive({ci, si});
-    }, 450);
+    drag.current = {ci, si, x:e.clientX, y:e.clientY, moved:false};
+    e.currentTarget.setPointerCapture(e.pointerId);
   }
 
   function pMove(e) {
-    const d = drag.current;
-    if (!d) return;
-    if (!d.active) {
-      const dx = e.clientX-d.x, dy = e.clientY-d.y;
-      if (dx*dx+dy*dy > 100) { clearTimeout(timer.current); drag.current = null; }
-      return;
-    }
+    if (!drag.current) return;
+    const dx = e.clientX-drag.current.x, dy = e.clientY-drag.current.y;
+    if (!drag.current.moved && dx*dx+dy*dy < 64) return;
     e.preventDefault();
+    if (!drag.current.moved) { drag.current.moved = true; setDragActive({ci:drag.current.ci, si:drag.current.si}); }
     const els = document.elementsFromPoint(e.clientX, e.clientY);
     for (const el of els) {
-      const c = el.dataset && el.dataset.ci, s = el.dataset && el.dataset.si;
-      if (c !== undefined && s !== undefined && !(+c===d.ci && +s===d.si)) {
-        dropRef.current = {ci:+c, si:+s}; setDropTarget({ci:+c, si:+s}); return;
+      const c = el.dataset.ci, s = el.dataset.si;
+      if (c !== undefined && s !== undefined && !(+c===drag.current.ci && +s===drag.current.si)) {
+        setDropTarget({ci:+c, si:+s}); return;
       }
     }
-    dropRef.current = null; setDropTarget(null);
+    setDropTarget(null);
   }
 
   function pUp() {
-    clearTimeout(timer.current);
-    const d = drag.current, t = dropRef.current;
-    lastMoved.current = !!(d && d.active);
-    if (d && d.active && t && d.ci===t.ci && d.si!==t.si) {
+    lastMoved.current = drag.current?.moved || false;
+    if (lastMoved.current && dropTarget && drag.current.ci===dropTarget.ci && drag.current.si!==dropTarget.si) {
       const ng = [...groups];
-      const ids = [...ng[d.ci].ids];
-      const [mv] = ids.splice(d.si, 1);
-      ids.splice(t.si, 0, mv);
-      ng[d.ci] = {...ng[d.ci], ids};
+      const ids = [...ng[drag.current.ci].ids];
+      const [mv] = ids.splice(drag.current.si, 1);
+      ids.splice(dropTarget.si, 0, mv);
+      ng[drag.current.ci] = {...ng[drag.current.ci], ids};
       setGroups(ng);
     }
-    clearAll();
-    if (lastMoved.current) setTimeout(() => { lastMoved.current = false; }, 300);
+    drag.current = null; setDragActive(null); setDropTarget(null);
   }
 
   return html`
@@ -221,11 +196,11 @@ function App() {
                   <div key=${chain.id} data-ci=${gIdx} data-si=${sIdx}
                     onPointerDown=${e=>pDown(e,gIdx,sIdx)}
                     onPointerMove=${pMove}
-                    onPointerUp=${pUp} onPointerCancel=${clearAll} onContextMenu=${ev=>ev.preventDefault()}
-                    style=${{userSelect:"none", WebkitUserSelect:"none", WebkitTouchCallout:"none",
+                    onPointerUp=${pUp}
+                    style=${{touchAction:"none", userSelect:"none",
                       opacity:isDragging?0.4:1,
                       outline:isOver?"3px dashed "+group.color:"none",
-                      borderRadius:14, cursor:isDragging?"grabbing":"pointer"}}>
+                      borderRadius:14, cursor:"grab"}}>
                     <a href=${chain.menuUrl} target="_blank" rel="noopener noreferrer"
                       style=${{textDecoration:"none", display:"block"}}
                       onClick=${e=>{if(lastMoved.current){lastMoved.current=false;e.preventDefault();}}}>
